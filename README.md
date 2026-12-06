@@ -13,22 +13,22 @@ My developer portfolio and online CV: the projects I've built, the skills they t
 ## Getting started
 
 ```bash
-npm install
+yarn install
 cp .env.example .env.local   # fill in your Firebase web app config
-npm run dev
+yarn dev
 ```
 
 ## Scripts
 
-| Command                | What it does                     |
-| ---------------------- | -------------------------------- |
-| `npm run dev`          | Start the dev server             |
-| `npm run build`        | Type-check and build to `dist/`  |
-| `npm run preview`      | Serve the production build       |
-| `npm run typecheck`    | Run the TypeScript compiler only |
-| `npm run lint`         | Lint with oxlint                 |
-| `npm run format`       | Format all files with Prettier   |
-| `npm run format:check` | Check formatting (for CI)        |
+| Command             | What it does                     |
+| ------------------- | -------------------------------- |
+| `yarn dev`          | Start the dev server             |
+| `yarn build`        | Type-check and build to `dist/`  |
+| `yarn preview`      | Serve the production build       |
+| `yarn typecheck`    | Run the TypeScript compiler only |
+| `yarn lint`         | Lint with oxlint                 |
+| `yarn format`       | Format all files with Prettier   |
+| `yarn format:check` | Check formatting (for CI)        |
 
 ## Project structure
 
