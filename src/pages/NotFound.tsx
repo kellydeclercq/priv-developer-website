@@ -1,15 +1,17 @@
-import { Link } from 'react-router'
+import ButtonLink from '../components/ButtonLink.tsx'
 
-export default function NotFound() {
+type Props = { title?: string; message?: string }
+
+export default function NotFound({
+  title = 'Lost in space',
+  message = "This page doesn't exist, or it drifted off.",
+}: Props) {
   return (
-    <section>
-      <h1 className="text-3xl font-bold tracking-tight">Page not found</h1>
-      <p className="mt-4 text-slate-500">
-        This page doesn't exist.{' '}
-        <Link to="/" className="text-sky-600 underline">
-          Back to home
-        </Link>
-      </p>
+    <section className="flex flex-col items-start gap-5 py-24">
+      <p className="font-display text-fuchsia-400">404</p>
+      <h1 className="text-shadow-glow text-5xl font-bold">{title}</h1>
+      <p className="text-lg text-slate-400">{message}</p>
+      <ButtonLink to="/">Back to home</ButtonLink>
     </section>
   )
 }

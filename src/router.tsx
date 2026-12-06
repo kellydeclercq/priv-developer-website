@@ -1,25 +1,36 @@
 import { createBrowserRouter } from 'react-router'
 import Layout from './components/Layout.tsx'
+import { homeLoader, projectDetailLoader, projectsLoader, rootLoader } from './loaders.ts'
 import About from './pages/About.tsx'
 import Contact from './pages/Contact.tsx'
 import Home from './pages/Home.tsx'
 import NotFound from './pages/NotFound.tsx'
 import ProjectDetail from './pages/ProjectDetail.tsx'
 import Projects from './pages/Projects.tsx'
+import RouteError from './pages/RouteError.tsx'
 import Skills from './pages/Skills.tsx'
 
 export const router = createBrowserRouter([
   {
+    id: 'root',
     path: '/',
+    loader: rootLoader,
     Component: Layout,
+    HydrateFallback: () => null,
     children: [
-      { index: true, Component: Home },
-      { path: 'projects', Component: Projects },
-      { path: 'projects/:slug', Component: ProjectDetail },
-      { path: 'skills', Component: Skills },
-      { path: 'about', Component: About },
-      { path: 'contact', Component: Contact },
-      { path: '*', Component: NotFound },
+      {
+        // Pathless route so loader errors render inside the layout (navbar stays visible).
+        ErrorBoundary: RouteError,
+        children: [
+          { index: true, loader: homeLoader, Component: Home },
+          { path: 'projects', loader: projectsLoader, Component: Projects },
+          { path: 'projects/:slug', loader: projectDetailLoader, Component: ProjectDetail },
+          { path: 'skills', Component: Skills },
+          { path: 'about', Component: About },
+          { path: 'contact', Component: Contact },
+          { path: '*', Component: NotFound },
+        ],
+      },
     ],
   },
   {

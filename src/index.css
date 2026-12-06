@@ -1,10 +1,50 @@
 @import 'tailwindcss';
 
-/* Follow the visitor's OS setting for dark mode. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Neon space theme. Accents use Tailwind's built-in cyan-* and fuchsia-* colors. */
+@theme {
+  --color-space-950: #05060f;
+  --color-space-900: #0b0f24;
+  --color-space-800: #11163a;
+  --color-line: #1e2440;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-glow-cyan: 0 0 24px #22d3ee88;
+  --shadow-glow-cyan-soft: 0 0 16px #22d3ee44;
+  --shadow-glow-fuchsia: 0 0 24px #e879f988;
+  --shadow-glow-fuchsia-soft: 0 0 18px #e879f944;
+
+  --text-shadow-glow: 0 0 40px #22d3ee55;
+  --text-shadow-glow-sm: 0 0 12px #22d3ee99;
+
+  --animate-orbit: spin 80s linear infinite;
+  --animate-orbit-reverse: spin 80s linear infinite reverse;
+}
+
+/* Faint, repeating starfield behind every page. */
+@utility bg-starfield {
+  background-color: var(--color-space-950);
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, #ffffffcc, transparent),
+    radial-gradient(1px 1px at 180px 140px, #ffffff88, transparent),
+    radial-gradient(1.5px 1.5px at 300px 40px, #a5f3fc, transparent),
+    radial-gradient(1px 1px at 420px 220px, #ffffff99, transparent),
+    radial-gradient(1px 1px at 520px 90px, #f0abfc, transparent);
+  background-size: 560px 280px;
+}
 
 @layer base {
   html {
-    @apply bg-white text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+    @apply bg-space-950 font-sans text-slate-300 antialiased;
+    color-scheme: dark;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-slate-50;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-300;
   }
 }
