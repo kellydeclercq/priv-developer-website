@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+/* Follow the visitor's OS setting for dark mode. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@layer base {
+  html {
+    @apply bg-white text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+}
