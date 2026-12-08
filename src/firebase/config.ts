@@ -12,7 +12,7 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
+export const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
 
 /** True when Firestore can be used: real config is set, or the local emulator is on. */
 export const isFirebaseConfigured = useEmulators || Boolean(firebaseConfig.projectId)
@@ -20,7 +20,7 @@ export const isFirebaseConfigured = useEmulators || Boolean(firebaseConfig.proje
 let app: FirebaseApp | undefined
 let db: Firestore | undefined
 
-function getApp(): FirebaseApp {
+export function getApp(): FirebaseApp {
   // The emulator uses a "demo-" project, which needs no real Firebase project.
   // Keep this id in sync with the emulator scripts in package.json and scripts/seed.ts.
   app ??= initializeApp(

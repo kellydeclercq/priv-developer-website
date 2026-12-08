@@ -1,41 +1,79 @@
 rules_version = '2';
 
-// Public portfolio: anyone may read published content; only the site owner may write.
+// Public portfolio: anyone may read published content; only admins may write.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Replace with your Firebase Auth UID once admin sign-in exists (phase 4).
-    // Until then no client can write; the Firebase console and the seed script
-    // (Admin SDK) bypass these rules.
-    function isOwner() {
-      return request.auth != null && request.auth.uid == 'REPLACE_WITH_YOUR_UID';
+    // An admin is a signed-in user with a document at admins/{uid}.
+    // Add one with `yarn admin:add <email>`; it cannot be created from the browser.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isMonth(value) {
+      return value is string && value.matches('^[0-9]{4}-(0[1-9]|1[0-2])$');
+    }
+
+    function optionalString(data, field) {
+      return !(field in data) || data[field] is string;
+    }
+
+    // Shape of a project document; protects the site from half-filled or broken saves.
+    function isValidProject(data) {
+      return data.keys().hasAll(['title', 'slug', 'summary', 'description', 'whatILearned',
+                                 'skillIds', 'repoUrls', 'images', 'status', 'featured',
+                                 'order', 'startDate', 'published'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 120
+        && data.slug is string && data.slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && data.summary is string && data.summary.size() <= 300
+        && data.description is string && data.description.size() <= 10000
+        && data.whatILearned is list && data.whatILearned.size() <= 20
+        && data.skillIds is list && data.skillIds.size() <= 30
+        && data.repoUrls is list && data.repoUrls.size() <= 10
+        && data.images is list && data.images.size() <= 20
+        && data.status in ['finished', 'in-progress', 'archived']
+        && data.featured is bool
+        && data.published is bool
+        && data.order is number
+        && isMonth(data.startDate)
+        && (!('endDate' in data) || isMonth(data.endDate))
+        && optionalString(data, 'liveUrl')
+        && optionalString(data, 'coverImage');
+    }
+
+    match /admins/{uid} {
+      // You may check whether you yourself are an admin; nobody can change the list here.
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
     }
 
     match /profile/{docId} {
       allow read: if true;
-      allow write: if isOwner();
+      allow write: if isAdmin();
     }
 
     match /skills/{skillId} {
       allow read: if true;
-      allow write: if isOwner();
+      allow write: if isAdmin();
     }
 
     match /experience/{entryId} {
       allow read: if true;
-      allow write: if isOwner();
+      allow write: if isAdmin();
     }
 
     match /education/{entryId} {
       allow read: if true;
-      allow write: if isOwner();
+      allow write: if isAdmin();
     }
 
-    // Drafts (published == false) are only visible to the owner. Public queries
+    // Drafts (published == false) are only visible to admins. Public queries
     // must filter on published == true, or Firestore rejects them.
     match /projects/{projectId} {
-      allow read: if resource.data.published == true || isOwner();
-      allow write: if isOwner();
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && isValidProject(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     // Everything else is closed.

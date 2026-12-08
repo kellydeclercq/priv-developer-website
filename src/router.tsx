@@ -34,8 +34,22 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    // Loaded lazily so visitors never download the admin code.
+    // Loaded lazily so visitors never download the admin code (or Firebase Auth).
     path: '/admin',
-    lazy: async () => ({ Component: (await import('./admin/AdminPage.tsx')).default }),
+    lazy: async () => ({ Component: (await import('./admin/AdminLayout.tsx')).default }),
+    children: [
+      {
+        index: true,
+        lazy: async () => ({ Component: (await import('./admin/ProjectList.tsx')).default }),
+      },
+      {
+        path: 'projects/new',
+        lazy: async () => ({ Component: (await import('./admin/ProjectEditor.tsx')).default }),
+      },
+      {
+        path: 'projects/:id',
+        lazy: async () => ({ Component: (await import('./admin/ProjectEditor.tsx')).default }),
+      },
+    ],
   },
 ])

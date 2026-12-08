@@ -14,6 +14,11 @@ if (!isFirebaseConfigured && import.meta.env.DEV) {
 // when the visitor navigates between pages.
 const cache = new Map<string, Promise<unknown>>()
 
+/** Forget cached content, e.g. after the admin saved a change. */
+export function clearDataCache() {
+  cache.clear()
+}
+
 function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
   let promise = cache.get(key) as Promise<T> | undefined
   if (!promise) {
