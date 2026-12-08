@@ -1,4 +1,4 @@
-import type { Profile, Project, Skill } from '../types'
+import type { Profile, Project, Skill } from '../types/index.ts'
 
 // Sample content used until Firestore is connected. Replace the [placeholders] with your own.
 

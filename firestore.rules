@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Public portfolio: anyone may read published content; only the site owner may write.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Replace with your Firebase Auth UID once admin sign-in exists (phase 4).
+    // Until then no client can write; the Firebase console and the seed script
+    // (Admin SDK) bypass these rules.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'REPLACE_WITH_YOUR_UID';
+    }
+
+    match /profile/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /skills/{skillId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /experience/{entryId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /education/{entryId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Drafts (published == false) are only visible to the owner. Public queries
+    // must filter on published == true, or Firestore rejects them.
+    match /projects/{projectId} {
+      allow read: if resource.data.published == true || isOwner();
+      allow write: if isOwner();
+    }
+
+    // Everything else is closed.
+  }
+}

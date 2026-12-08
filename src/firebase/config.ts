@@ -1,9 +1,7 @@
-import { initializeApp } from 'firebase/app'
-import { getAuth } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
-import { getStorage } from 'firebase/storage'
+import { initializeApp, type FirebaseApp } from 'firebase/app'
+import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore/lite'
 
-// These values are not secret: Firestore/Storage security rules protect the data.
+// These values are not secret: Firestore security rules protect the data.
 // They live in .env.local (locally) and in Vercel's environment variables (production).
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -14,16 +12,27 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-const missing = Object.entries(firebaseConfig)
-  .filter(([, value]) => !value)
-  .map(([key]) => key)
-if (missing.length > 0) {
-  throw new Error(
-    `Missing Firebase config: ${missing.join(', ')}. Copy .env.example to .env.local.`,
+const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
+
+/** True when Firestore can be used: real config is set, or the local emulator is on. */
+export const isFirebaseConfigured = useEmulators || Boolean(firebaseConfig.projectId)
+
+let app: FirebaseApp | undefined
+let db: Firestore | undefined
+
+function getApp(): FirebaseApp {
+  // The emulator uses a "demo-" project, which needs no real Firebase project.
+  // Keep this id in sync with the emulator scripts in package.json and scripts/seed.ts.
+  app ??= initializeApp(
+    useEmulators ? { projectId: 'demo-portfolio', apiKey: 'demo-key' } : firebaseConfig,
   )
+  return app
 }
 
-export const app = initializeApp(firebaseConfig)
-export const db = getFirestore(app)
-export const auth = getAuth(app)
-export const storage = getStorage(app)
+export function getDb(): Firestore {
+  if (!db) {
+    db = getFirestore(getApp())
+    if (useEmulators) connectFirestoreEmulator(db, '127.0.0.1', 8080)
+  }
+  return db
+}
