@@ -92,13 +92,13 @@ function NotAdmin({ user }: { user: User }) {
           You're signed in as <strong>{user.email}</strong>, but this account isn't an admin.
         </p>
         <p className="text-sm text-slate-400">
-          If this is your account, run this in the project folder on your computer, then click
-          “Check again”:
+          If this is your account: in the Firebase console, open Firestore Database and add a
+          document to the <code className="text-cyan-200">admins</code> collection with this user ID
+          as its document ID. Then click “Check again”.
         </p>
         <pre className="border-line bg-space-950 overflow-x-auto rounded-lg border px-4 py-3 text-sm text-cyan-200">
-          yarn admin:add {user.email}
+          {user.uid}
         </pre>
-        <p className="text-xs text-slate-400">User ID: {user.uid}</p>
         <div className="flex gap-3">
           <button
             type="button"

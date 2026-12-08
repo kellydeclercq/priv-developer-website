@@ -40,7 +40,6 @@ src/
   firebase/    Firebase initialization and Firestore queries
   pages/       Public pages (Home, Projects, Skills, About, Contact)
   types/       Firestore document types
-scripts/       seed.ts (sample data → Firestore), add-admin.ts (grant admin access)
 tests/         Firestore security rules tests
 ```
 
@@ -49,32 +48,24 @@ tests/         Firestore security rules tests
 Content (profile, skills, projects) lives in Firestore. Without Firebase config in `.env.local`
 the site uses the sample data in `src/data/mock.ts`, so it always runs.
 
-| Command                            | What it does                                                         |
-| ---------------------------------- | -------------------------------------------------------------------- |
-| `yarn emulators`                   | Start a local Firestore emulator (UI at http://localhost:4000)       |
-| `yarn seed:emulator`               | Copy the sample data into the running emulator                       |
-| `yarn seed`                        | Copy the sample data into the real project (needs a service account) |
-| `yarn admin:add <email>`           | Make a Google account an admin (sign in on `/admin` first)           |
-| `yarn auth:domains [add <domain>]` | List or add domains allowed to use Google sign-in                    |
-| `yarn test:rules`                  | Test `firestore.rules` against the emulator                          |
-| `yarn deploy:rules`                | Deploy `firestore.rules` and indexes to Firebase                     |
+| Command             | What it does                                                   |
+| ------------------- | -------------------------------------------------------------- |
+| `yarn emulators`    | Start a local Firestore emulator (UI at http://localhost:4000) |
+| `yarn test:rules`   | Test `firestore.rules` against the emulator                    |
+| `yarn deploy:rules` | Deploy `firestore.rules` and indexes to Firebase               |
 
 **Work against the emulator:** set `VITE_USE_EMULATORS=true` in `.env.local`, run
-`yarn emulators` in one terminal, `yarn seed:emulator` once, then `yarn dev`.
-
-**Seed the real project:** download a service account key (Firebase console → Project settings →
-Service accounts), save it **outside this repo**, add
-`GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json` to `.env.local`, then run `yarn seed`.
+`yarn emulators` in one terminal, then `yarn dev`. The emulator starts empty: add test data in its UI.
 
 **Security rules:** anyone can read the profile, skills and _published_ projects. Only admins
 (users with a document in the `admins` collection) can write, and project writes must have a valid
-shape. The `admins` collection can't be changed from the browser: use `yarn admin:add`. The Firebase
-console and the scripts (Admin SDK) bypass the rules.
+shape. The `admins` collection can't be changed from the browser: add admins in the Firebase console
+(document id = the user's UID). The Firebase console bypasses the rules.
 
 ## Admin
 
 Go to `/admin` and sign in with Google. There you can create, edit, publish/unpublish and delete
-projects. The first time, the page tells you to run `yarn admin:add <your email>` once.
+projects. A new account first needs an `admins/{uid}` document; the page shows the UID to use.
 
 ## Deploying
 

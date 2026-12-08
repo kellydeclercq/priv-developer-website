@@ -1,0 +1,427 @@
+{
+  "skills": [
+    {
+      "id": "csharp",
+      "name": "C#",
+      "category": "language"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "language"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "language"
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "language"
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "language"
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "language"
+    },
+    {
+      "id": "xaml",
+      "name": "XAML",
+      "category": "language"
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "category": "framework"
+    },
+    {
+      "id": "aspnet-core",
+      "name": "ASP.NET Core",
+      "category": "framework"
+    },
+    {
+      "id": "razor-pages",
+      "name": "Razor Pages",
+      "category": "framework"
+    },
+    {
+      "id": "ef-core",
+      "name": "Entity Framework Core",
+      "category": "framework"
+    },
+    {
+      "id": "signalr",
+      "name": "SignalR",
+      "category": "framework"
+    },
+    {
+      "id": "dotnet-maui",
+      "name": ".NET MAUI",
+      "category": "framework"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "framework"
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "framework"
+    },
+    {
+      "id": "expo",
+      "name": "Expo",
+      "category": "framework"
+    },
+    {
+      "id": "zustand",
+      "name": "Zustand",
+      "category": "framework"
+    },
+    {
+      "id": "tanstack-query",
+      "name": "TanStack Query",
+      "category": "framework"
+    },
+    {
+      "id": "zod",
+      "name": "Zod",
+      "category": "framework"
+    },
+    {
+      "id": "fullcalendar",
+      "name": "FullCalendar",
+      "category": "framework"
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "tool"
+    },
+    {
+      "id": "entra-id",
+      "name": "Microsoft Entra ID",
+      "category": "tool"
+    },
+    {
+      "id": "graph-api",
+      "name": "Microsoft Graph API",
+      "category": "tool"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "tool"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "tool"
+    },
+    {
+      "id": "argocd",
+      "name": "ArgoCD",
+      "category": "tool"
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "category": "tool"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "tool"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "tool"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "category": "tool"
+    },
+    {
+      "id": "cloud-firestore",
+      "name": "Cloud Firestore",
+      "category": "tool"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "tool"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "tool"
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "category": "tool"
+    },
+    {
+      "id": "local-llms",
+      "name": "Local LLMs",
+      "category": "tool"
+    },
+    {
+      "id": "prompt-engineering",
+      "name": "Prompt Engineering",
+      "category": "tool"
+    },
+    {
+      "id": "azure-sql",
+      "name": "Azure SQL",
+      "category": "tool"
+    },
+    {
+      "id": "cosmos-db",
+      "name": "Azure Cosmos DB",
+      "category": "tool"
+    },
+    {
+      "id": "azure-blob-storage",
+      "name": "Azure Blob Storage",
+      "category": "tool"
+    },
+    {
+      "id": "duende-identityserver",
+      "name": "Duende IdentityServer",
+      "category": "tool"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "tool"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "tool"
+    },
+    {
+      "id": "i18n",
+      "name": "i18n",
+      "category": "tool"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "tool"
+    },
+    {
+      "id": "mvvm",
+      "name": "MVVM",
+      "category": "tool"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Perimeter Punches",
+      "slug": "perimeter-punches",
+      "summary": "Real-time factory perimeter badge-swipe dashboard giving HR and production supervisors live attendance visibility at Volvo Car Gent.",
+      "description": "Production supervisors and the People Experience (HR) team at Volvo Car Gent lacked immediate, consolidated visibility into OnGuard factory perimeter badge swipes, making real-time floor presence tracking and attendance verification slow across shifts.\n\nBuilt and deployed a secure internal web application during my 100-hour graduation internship in the People Experience IT team. As full-stack developer, I engineered an ASP.NET Core Razor Pages application that consumes real-time Apache Kafka swipe events, enriches employee records via Volvo's HR Service Layer (SAP SuccessFactors) and Microsoft Graph API, authenticates users with Microsoft Entra ID, and runs on Kubernetes with GitHub Actions CI/CD, ArgoCD, and Grafana monitoring.",
+      "whatILearned": [
+        "Designing event-driven enterprise integrations with Apache Kafka and C# (.NET).",
+        "Implementing corporate identity and role-based access using Microsoft Entra ID and Microsoft Graph API.",
+        "Deploying and observing production workloads on Kubernetes using ArgoCD, GitHub Actions, and Grafana."
+      ],
+      "skillIds": [
+        "csharp",
+        "aspnet-core",
+        "razor-pages",
+        "kafka",
+        "entra-id",
+        "graph-api",
+        "docker",
+        "kubernetes",
+        "argocd",
+        "github-actions",
+        "grafana",
+        "git"
+      ],
+      "repoUrls": [],
+      "images": [],
+      "status": "in-progress",
+      "startDate": "2026-09",
+      "order": 1,
+      "featured": true,
+      "published": true
+    },
+    {
+      "title": "HabitPaws",
+      "slug": "habitpaws",
+      "summary": "Cross-platform mobile app combining daily habit tracking with virtual dog care to turn personal routines into engaging daily interactions.",
+      "description": "Traditional habit trackers often feel repetitive and clinical, causing users to lose motivation after a few days. Users looking to build consistent daily routines needed an emotionally rewarding feedback loop that ties real-world habit completion to caring for a virtual companion.\n\nDeveloped a cross-platform mobile application for iOS and Android using React Native and Expo (Expo Router). I architected the client state with Zustand, server synchronization with TanStack Query, strict schema validation with Zod and React Hook Form, animated pet interactions with Lottie (lottie-react-native), and cloud persistence and authentication via Firebase Auth and Cloud Firestore.",
+      "whatILearned": [
+        "Building performant cross-platform mobile interfaces and navigation flows with React Native, Expo, and TypeScript.",
+        "Managing complex client and server state cleanly with Zustand, TanStack Query, and Cloud Firestore.",
+        "Implementing type-safe form validation using Zod and React Hook Form alongside interactive Lottie animations."
+      ],
+      "skillIds": [
+        "typescript",
+        "react-native",
+        "expo",
+        "zustand",
+        "tanstack-query",
+        "zod",
+        "firebase",
+        "cloud-firestore",
+        "git"
+      ],
+      "repoUrls": [],
+      "images": [],
+      "status": "in-progress",
+      "startDate": "2026-10",
+      "order": 2,
+      "featured": true,
+      "published": true
+    },
+    {
+      "title": "Local AI Application & Cover Letter Pipeline",
+      "slug": "local-ai-job-workflow",
+      "summary": "Privacy-first multi-agent local AI automation pipeline that researches companies and generates tailored bilingual cover letters from job descriptions.",
+      "description": "Tailoring cover letters for each software engineering application requires repetitive company research, keyword alignment, and bilingual drafting in Dutch and English, while sending personal CV data to external cloud AI tools raises privacy concerns.\n\nEngineered a local three-agent workflow in n8n connected to Ollama (deepseek-r1:14b and llama3) and Open WebUI. The pipeline scrapes and analyzes job postings and company websites, extracts key technical requirements, drafts and iteratively critiques tailored Dutch and English cover letters against my developer profile, and exports ready-to-send formatted documents—running 100% locally on Apple Silicon.",
+      "whatILearned": [
+        "Orchestrating multi-agent LLM workflows and prompt chaining in n8n.",
+        "Running and tuning local open-weight models via Ollama and Open WebUI for structured text generation.",
+        "Automating document parsing, evaluation loops, and file generation without external API dependencies."
+      ],
+      "skillIds": [
+        "n8n",
+        "ollama",
+        "open-webui",
+        "local-llms",
+        "prompt-engineering",
+        "docker",
+        "git"
+      ],
+      "repoUrls": [],
+      "images": [],
+      "status": "finished",
+      "startDate": "2026-11",
+      "endDate": "2026-11",
+      "order": 3,
+      "featured": true,
+      "published": true
+    },
+    {
+      "title": "NordicTrails",
+      "slug": "nordictrails",
+      "summary": "Full-stack hiking trail and wild-camping discovery platform built on a distributed C# .NET microservices architecture and React.",
+      "description": "Outdoor travelers and campervan hikers planning routes in Nordic regions struggle to find reliable, community-verified trail details and off-grid camping spots combined with route planning and booking tools in a single platform.\n\nBuilt and deployed a full-stack web platform pairing a React + TypeScript frontend (with TanStack Query) with a C# .NET microservices backend. I implemented polyglot persistence across Azure SQL (EF Core) and Azure Cosmos DB, media storage in Azure Blob Storage, OAuth2/OIDC security via Duende IdentityServer, Stripe webhook payment handling, and automated CI/CD pipelines via GitHub Actions.",
+      "whatILearned": [
+        "Designing and securing a multi-service C# .NET backend with Duende IdentityServer.",
+        "Combining relational (Azure SQL / EF Core) and NoSQL (Azure Cosmos DB) data stores with Azure Blob Storage.",
+        "Handling asynchronous payment lifecycles with Stripe webhooks and automating cloud deployments with GitHub Actions."
+      ],
+      "skillIds": [
+        "csharp",
+        "dotnet",
+        "ef-core",
+        "react",
+        "typescript",
+        "tanstack-query",
+        "sql",
+        "azure-sql",
+        "cosmos-db",
+        "azure-blob-storage",
+        "duende-identityserver",
+        "stripe",
+        "docker",
+        "github-actions",
+        "git"
+      ],
+      "repoUrls": [],
+      "images": [],
+      "status": "finished",
+      "startDate": "2026-04",
+      "endDate": "2026-05",
+      "order": 4,
+      "featured": true,
+      "published": true
+    },
+    {
+      "title": "Live Your Life (LYL)",
+      "slug": "live-your-life",
+      "summary": "Real-time multiplayer financial literacy game built to teach young adults budgeting, investing, and life-event decision-making.",
+      "description": "Financial education for students is often dry and theoretical, failing to show the immediate cause-and-effect impact of everyday spending, loans, and unexpected life events in an engaging classroom setting.\n\nCo-developed and deployed a browser-based multiplayer educational game in a team project. I worked across the C# .NET backend and React + TypeScript frontend, implementing real-time game room state synchronization over SignalR, relational persistence in PostgreSQL, multi-language support (i18n), and containerized deployment on a Linux virtual machine using Docker.",
+      "whatILearned": [
+        "Synchronizing low-latency multiplayer game sessions in real time with ASP.NET Core SignalR.",
+        "Collaborating in an agile student development team using Git branching workflows and shared API contracts.",
+        "Containerizing full-stack .NET and PostgreSQL applications for Linux server deployment with Docker."
+      ],
+      "skillIds": [
+        "csharp",
+        "dotnet",
+        "signalr",
+        "react",
+        "typescript",
+        "postgresql",
+        "sql",
+        "docker",
+        "i18n",
+        "git"
+      ],
+      "repoUrls": [],
+      "images": [],
+      "status": "finished",
+      "startDate": "2026-02",
+      "endDate": "2026-06",
+      "order": 5,
+      "featured": false,
+      "published": true
+    },
+    {
+      "title": "Compagnie Cordava Website",
+      "slug": "compagnie-cordava",
+      "summary": "Performance showcase and interactive rehearsal/event calendar website for contemporary dance company Compagnie Cordava in Ghent.",
+      "description": "Compagnie Cordava needed a dedicated online presence to present its contemporary dance productions, share visual press material, and keep dancers and audiences updated on upcoming performances and rehearsal dates.\n\nDesigned, built, and deployed a responsive web application using React and JavaScript, integrating FullCalendar for dynamic schedule visualization and deploying via Vercel with continuous Git integration.",
+      "whatILearned": [
+        "Translating a stark, high-contrast artistic visual identity into a clean, responsive web interface.",
+        "Integrating and customizing third-party scheduling components (FullCalendar) in React.",
+        "Managing end-to-end frontend deployment and custom domain configuration on Vercel."
+      ],
+      "skillIds": ["react", "javascript", "html", "css", "fullcalendar", "vercel", "git"],
+      "repoUrls": [],
+      "images": [],
+      "status": "finished",
+      "startDate": "2026-06",
+      "endDate": "2026-08",
+      "order": 6,
+      "featured": false,
+      "published": true
+    },
+    {
+      "title": "WishList MAUI App",
+      "slug": "wishlist-maui",
+      "summary": "Cross-platform desktop and mobile wishlist manager built with .NET MAUI and clean MVVM architecture.",
+      "description": "Organizing gift ideas and shared wishlists across family members often leads to scattered notes and duplicate purchases without a structured desktop/mobile app.\n\nBuilt a cross-platform .NET MAUI application (ChristmasList_SO_MAUI) applying the Model-View-ViewModel (MVVM) pattern with CommunityToolkit.Mvvm, data binding, observable collections, and local persistence.",
+      "whatILearned": [
+        "Structuring maintainable cross-platform C# applications with strict MVVM separation of concerns.",
+        "Leveraging CommunityToolkit.Mvvm source generators ([ObservableProperty], [RelayCommand]) to eliminate boilerplate code.",
+        "Designing responsive XAML layouts across desktop and mobile screen sizes."
+      ],
+      "skillIds": ["csharp", "dotnet-maui", "mvvm", "xaml", "git"],
+      "repoUrls": [],
+      "images": [],
+      "status": "finished",
+      "startDate": "2025-12",
+      "endDate": "2026-01",
+      "order": 7,
+      "featured": false,
+      "published": true
+    }
+  ]
+}

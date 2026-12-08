@@ -10,7 +10,7 @@ import {
 import type { Profile, Project, Skill } from '../types'
 import { getDb } from './config.ts'
 
-// Firestore collection names, shared with the seed script and the security rules.
+// Firestore collection names, matching the security rules.
 export const COLLECTIONS = {
   profile: 'profile',
   projects: 'projects',
@@ -24,8 +24,7 @@ function withId<T extends { id: string }>(snap: DocumentSnapshot): T {
 
 export async function fetchProfile(): Promise<Profile> {
   const snap = await getDoc(doc(getDb(), COLLECTIONS.profile, 'main'))
-  if (!snap.exists())
-    throw new Error('Firestore document profile/main is missing. Run the seed script.')
+  if (!snap.exists()) throw new Error('Firestore document profile/main is missing.')
   return snap.data() as Profile
 }
 

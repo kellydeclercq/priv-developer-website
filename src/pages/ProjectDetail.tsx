@@ -99,16 +99,18 @@ export default function ProjectDetail() {
               ))}
             </div>
           </div>
-          <div className={sidebarCard}>
-            <h2 className={sidebarHeading}>Repositories</h2>
-            <ul className="flex flex-col gap-2.5">
-              {project.repoUrls.map((r) => (
-                <li key={r.url + r.label}>
-                  <ExternalLink href={r.url}>{r.label}</ExternalLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {project.repoUrls.length > 0 && (
+            <div className={sidebarCard}>
+              <h2 className={sidebarHeading}>Repositories</h2>
+              <ul className="flex flex-col gap-2.5">
+                {project.repoUrls.map((r) => (
+                  <li key={r.url + r.label}>
+                    <ExternalLink href={r.url}>{r.label}</ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
       </div>
 

@@ -7,7 +7,21 @@ export async function rootLoader() {
 
 export async function homeLoader() {
   const [projects, skills] = await Promise.all([getProjects(), getSkills()])
-  return { featured: projects.filter((p) => p.featured), skills }
+
+  // Rank skills by how many published projects use them, for the orbit on the homepage.
+  const usage = new Map<string, number>()
+  for (const id of projects.flatMap((p) => p.skillIds)) usage.set(id, (usage.get(id) ?? 0) + 1)
+  const ranked = skills
+    .filter((s) => usage.has(s.id))
+    .sort((a, b) => usage.get(b.id)! - usage.get(a.id)! || a.name.localeCompare(b.name))
+
+  return {
+    featured: projects.filter((p) => p.featured),
+    skills,
+    // Languages and frameworks on the outer ring, tools on the inner ring.
+    orbitOuter: ranked.filter((s) => s.category !== 'tool').slice(0, 6),
+    orbitInner: ranked.filter((s) => s.category === 'tool').slice(0, 3),
+  }
 }
 
 export async function projectsLoader() {

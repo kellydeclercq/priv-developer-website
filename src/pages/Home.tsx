@@ -10,11 +10,7 @@ import type { homeLoader } from '../loaders.ts'
 
 export default function Home() {
   const profile = useProfile()
-  const { featured, skills } = useLoaderData<typeof homeLoader>()
-
-  // Languages and frameworks on the outer ring, tools on the inner ring.
-  const outer = skills.filter((s) => s.category !== 'tool').slice(0, 6)
-  const inner = skills.filter((s) => s.category === 'tool').slice(0, 3)
+  const { featured, skills, orbitOuter, orbitInner } = useLoaderData<typeof homeLoader>()
 
   return (
     <>
@@ -49,7 +45,7 @@ export default function Home() {
         </div>
 
         <div className="flex flex-[1_1_380px] justify-center">
-          <SkillOrbit outer={outer} inner={inner} />
+          <SkillOrbit outer={orbitOuter} inner={orbitInner} />
         </div>
       </section>
 

@@ -12,12 +12,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "emulators": "firebase emulators:start --project demo-portfolio",
-    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
-    "seed:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node scripts/seed.ts",
     "test:rules": "firebase emulators:exec --only firestore --project demo-portfolio 'node --test \"tests/**/*.test.ts\"'",
-    "deploy:rules": "firebase deploy --only firestore",
-    "admin:add": "node --env-file-if-exists=.env.local scripts/add-admin.ts",
-    "auth:domains": "node --env-file-if-exists=.env.local scripts/auth-domains.ts"
+    "deploy:rules": "firebase deploy --only firestore"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

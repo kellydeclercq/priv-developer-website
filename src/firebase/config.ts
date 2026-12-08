@@ -22,7 +22,7 @@ let db: Firestore | undefined
 
 export function getApp(): FirebaseApp {
   // The emulator uses a "demo-" project, which needs no real Firebase project.
-  // Keep this id in sync with the emulator scripts in package.json and scripts/seed.ts.
+  // Keep this id in sync with the emulator scripts in package.json.
   app ??= initializeApp(
     useEmulators ? { projectId: 'demo-portfolio', apiKey: 'demo-key' } : firebaseConfig,
   )
