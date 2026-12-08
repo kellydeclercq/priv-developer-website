@@ -27,9 +27,10 @@ export async function homeLoader() {
   return {
     featured: projects.filter((p) => p.featured),
     skills,
-    // Languages and frameworks on the outer ring, tools on the inner ring.
-    orbitOuter: ranked.filter((s) => s.category !== 'tool'),
-    orbitInner: ranked.filter((s) => s.category === 'tool'),
+    // Languages and frameworks on the outer ring, tools on the inner ring
+    // (as many as fit without overlapping).
+    orbitOuter: ranked.filter((s) => s.category !== 'tool').slice(0, 8),
+    orbitInner: ranked.filter((s) => s.category === 'tool').slice(0, 5),
   }
 }
 

@@ -10,10 +10,10 @@ type Props = { project: Project; skills: Skill[] }
 export default function ProjectStoryCard({ project, skills }: Props) {
   const repo = project.repoUrls[0]
   return (
-    <article className="border-line bg-space-900/80 flex flex-wrap gap-8 rounded-2xl border p-7">
+    <article className="border-line bg-space-900/80 flex flex-wrap gap-6 rounded-2xl border p-5 sm:gap-8 sm:p-7">
       <Link
         to={`/projects/${project.slug}`}
-        className="border-line flex min-h-60 flex-[1_1_380px] items-center justify-center overflow-hidden rounded-xl border bg-linear-135 from-[#0e1a3a] to-[#1a0b2e] text-sm text-slate-500"
+        className="border-line flex min-h-48 flex-[1_1_380px] items-center justify-center overflow-hidden rounded-xl border bg-linear-135 from-[#0e1a3a] to-[#1a0b2e] text-sm text-slate-500 sm:min-h-60"
       >
         {project.coverImage ? (
           <img src={project.coverImage} alt="" className="size-full object-cover" />
@@ -22,7 +22,7 @@ export default function ProjectStoryCard({ project, skills }: Props) {
         )}
       </Link>
 
-      <div className="flex flex-[1_1_420px] flex-col gap-3.5">
+      <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">
         <p className="text-sm text-slate-400">
           {formatPeriod(project)} · {statusLabel[project.status]}
         </p>
@@ -50,8 +50,11 @@ export default function ProjectStoryCard({ project, skills }: Props) {
           ))}
         </div>
 
-        <div className="mt-1 flex flex-wrap gap-5 text-sm">
-          <Link to={`/projects/${project.slug}`} className="text-cyan-300 hover:text-cyan-200">
+        <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="text-cyan-300 hover:text-cyan-200 pointer-coarse:-my-2 pointer-coarse:inline-block pointer-coarse:py-2"
+          >
             Read more <span aria-hidden="true">→</span>
           </Link>
           {repo && <ExternalLink href={repo.url}>Code</ExternalLink>}

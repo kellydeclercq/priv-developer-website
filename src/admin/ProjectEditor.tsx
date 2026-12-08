@@ -385,6 +385,8 @@ export default function ProjectEditor() {
           <Field label="Start month *">
             <input
               type="month"
+              placeholder="YYYY-MM"
+              pattern="[0-9]{4}-[0-9]{2}"
               className={inputClass}
               value={form.startDate}
               onChange={(e) => update({ startDate: e.target.value })}
@@ -393,6 +395,8 @@ export default function ProjectEditor() {
           <Field label="End month" hint="Leave empty if ongoing.">
             <input
               type="month"
+              placeholder="YYYY-MM"
+              pattern="[0-9]{4}-[0-9]{2}"
               className={inputClass}
               value={form.endDate}
               onChange={(e) => update({ endDate: e.target.value })}
@@ -408,19 +412,19 @@ export default function ProjectEditor() {
               onChange={(e) => update({ order: e.target.value })}
             />
           </Field>
-          <label className="flex items-center gap-2 pb-6 text-sm text-slate-200">
+          <label className="flex min-h-11 items-center gap-3 text-sm text-slate-200 sm:pb-6">
             <input
               type="checkbox"
-              className="size-4 accent-cyan-400"
+              className="size-5 accent-cyan-400"
               checked={form.featured}
               onChange={(e) => update({ featured: e.target.checked })}
             />
             Featured on the homepage
           </label>
-          <label className="flex items-center gap-2 pb-6 text-sm text-slate-200">
+          <label className="flex min-h-11 items-center gap-3 text-sm text-slate-200 sm:pb-6">
             <input
               type="checkbox"
-              className="size-4 accent-cyan-400"
+              className="size-5 accent-cyan-400"
               checked={form.published}
               onChange={(e) => update({ published: e.target.checked })}
             />

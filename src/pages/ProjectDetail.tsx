@@ -15,8 +15,11 @@ export default function ProjectDetail() {
   const repo = project.repoUrls[0]
 
   return (
-    <article className="pt-12 pb-20">
-      <Link to="/projects" className="text-sm text-cyan-300 hover:text-cyan-200">
+    <article className="pt-8 pb-16 sm:pt-12 sm:pb-20">
+      <Link
+        to="/projects"
+        className="text-sm text-cyan-300 hover:text-cyan-200 pointer-coarse:-my-2 pointer-coarse:inline-block pointer-coarse:py-2"
+      >
         <span aria-hidden="true">←</span> All projects
       </Link>
 
@@ -26,7 +29,7 @@ export default function ProjectDetail() {
             <StatusBadge>{statusLabel[project.status]}</StatusBadge>
             <span className="text-slate-400">{formatPeriod(project)}</span>
           </div>
-          <h1 className="text-shadow-glow text-4xl leading-tight font-bold sm:text-5xl">
+          <h1 className="text-shadow-glow text-3xl leading-tight font-bold sm:text-5xl">
             {project.title}
           </h1>
           <p className="text-lg leading-relaxed text-slate-400">{project.summary}</p>
@@ -41,7 +44,7 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      <div className="border-line mt-9 flex h-64 items-center justify-center overflow-hidden rounded-2xl border bg-linear-135 from-[#0e1a3a] to-[#1a0b2e] text-sm text-slate-500 shadow-[0_0_80px_#22d3ee18] sm:h-[420px]">
+      <div className="border-line mt-8 flex h-52 items-center justify-center overflow-hidden rounded-2xl border bg-linear-135 from-[#0e1a3a] to-[#1a0b2e] text-sm text-slate-500 shadow-[0_0_80px_#22d3ee18] sm:mt-9 sm:h-[420px]">
         {project.coverImage ? (
           <img
             src={project.coverImage}
@@ -53,7 +56,7 @@ export default function ProjectDetail() {
         )}
       </div>
 
-      <div className="mt-12 flex flex-wrap items-start gap-10">
+      <div className="mt-10 flex flex-wrap items-start gap-8 sm:mt-12 sm:gap-10">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-9">
           <section>
             <h2 className="mb-3 text-2xl font-bold">The problem</h2>
@@ -116,17 +119,23 @@ export default function ProjectDetail() {
 
       <nav
         aria-label="More projects"
-        className="border-line mt-16 flex flex-wrap justify-between gap-4 border-t pt-7"
+        className="border-line mt-12 flex flex-wrap justify-between gap-4 border-t pt-7 sm:mt-16"
       >
         {previous ? (
-          <Link to={`/projects/${previous.slug}`} className="text-cyan-300 hover:text-cyan-200">
+          <Link
+            to={`/projects/${previous.slug}`}
+            className="text-cyan-300 hover:text-cyan-200 pointer-coarse:-my-2 pointer-coarse:inline-block pointer-coarse:py-2"
+          >
             <span aria-hidden="true">←</span> {previous.title}
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link to={`/projects/${next.slug}`} className="text-cyan-300 hover:text-cyan-200">
+          <Link
+            to={`/projects/${next.slug}`}
+            className="text-cyan-300 hover:text-cyan-200 pointer-coarse:-my-2 pointer-coarse:inline-block pointer-coarse:py-2"
+          >
             {next.title} <span aria-hidden="true">→</span>
           </Link>
         )}

@@ -27,7 +27,7 @@ export default function AdminLayout() {
             </Link>
             {user && (
               <>
-                <span className="text-slate-400">{user.email}</span>
+                <span className="max-w-full truncate text-slate-400">{user.email}</span>
                 <button type="button" onClick={() => signOutAdmin()} className={buttonClass()}>
                   Sign out
                 </button>

@@ -3,6 +3,7 @@ import ButtonLink from '../components/ButtonLink.tsx'
 import ContactCta from '../components/ContactCta.tsx'
 import ExternalLink from '../components/ExternalLink.tsx'
 import ProjectStoryCard from '../components/ProjectStoryCard.tsx'
+import SkillChip from '../components/SkillChip.tsx'
 import SkillOrbit from '../components/SkillOrbit.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
 import { useProfile } from '../hooks.ts'
@@ -14,7 +15,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="flex flex-wrap items-center gap-12 pt-20 pb-16">
+      <section className="flex flex-wrap items-center gap-10 pt-10 pb-12 sm:gap-12 sm:pt-20 sm:pb-16">
         <div className="flex flex-[1_1_460px] flex-col gap-5">
           {profile.openToWork && <StatusBadge pulse>Open to work · {profile.location}</StatusBadge>}
           <div>
@@ -44,14 +45,29 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="flex flex-[1_1_380px] justify-center">
-          <SkillOrbit outer={orbitOuter} inner={orbitInner} />
+        <div className="flex-[1_1_380px]">
+          <div className="hidden sm:block">
+            <SkillOrbit outer={orbitOuter} inner={orbitInner} />
+          </div>
+          <div className="sm:hidden">
+            <SkillOrbit outer={orbitOuter} inner={orbitInner} decorative />
+            <h2 className="mt-2 mb-3 text-xs font-semibold tracking-[0.12em] text-fuchsia-400 uppercase">
+              Core stack
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {[...orbitOuter, ...orbitInner].map((skill) => (
+                <li key={skill.id}>
+                  <SkillChip skill={skill} tone={skill.category === 'tool' ? 'fuchsia' : 'cyan'} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="py-10" aria-labelledby="selected-work">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="selected-work" className="text-4xl font-bold">
+          <h2 id="selected-work" className="text-3xl font-bold sm:text-4xl">
             Selected work
           </h2>
           <Link to="/projects" className="text-cyan-300 hover:text-cyan-200">
