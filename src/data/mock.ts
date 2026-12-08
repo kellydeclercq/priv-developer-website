@@ -15,15 +15,15 @@ export const profile: Profile = {
 }
 
 export const skills: Skill[] = [
-  { id: 'react', name: 'React', category: 'framework' },
-  { id: 'typescript', name: 'TypeScript', category: 'language' },
+  { highlight: true, id: 'react', name: 'React', category: 'framework' },
+  { highlight: true, id: 'typescript', name: 'TypeScript', category: 'language' },
   { id: 'javascript', name: 'JavaScript', category: 'language' },
   { id: 'nodejs', name: 'Node.js', category: 'framework' },
   { id: 'tailwind', name: 'Tailwind CSS', category: 'framework' },
   { id: 'sql', name: 'SQL', category: 'language' },
   { id: 'firebase', name: 'Firebase', category: 'tool' },
-  { id: 'git', name: 'Git', category: 'tool' },
-  { id: 'docker', name: 'Docker', category: 'tool' },
+  { highlight: true, id: 'git', name: 'Git', category: 'tool' },
+  { highlight: true, id: 'docker', name: 'Docker', category: 'tool' },
 ]
 
 const learned = ['[Skill or lesson one]', '[Skill or lesson two]', '[Skill or lesson three]']

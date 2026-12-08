@@ -30,6 +30,8 @@ export type Skill = {
   id: string
   name: string
   category: SkillCategory
+  /** Shown in the orbit on the homepage. */
+  highlight?: boolean
   iconKey?: string
 }
 

@@ -3,22 +3,26 @@
     {
       "id": "csharp",
       "name": "C#",
-      "category": "language"
+      "category": "language",
+      "highlight": true
     },
     {
       "id": "typescript",
       "name": "TypeScript",
-      "category": "language"
+      "category": "language",
+      "highlight": true
     },
     {
       "id": "javascript",
       "name": "JavaScript",
-      "category": "language"
+      "category": "language",
+      "highlight": true
     },
     {
       "id": "sql",
       "name": "SQL",
-      "category": "language"
+      "category": "language",
+      "highlight": true
     },
     {
       "id": "html",
@@ -38,12 +42,14 @@
     {
       "id": "dotnet",
       "name": ".NET",
-      "category": "framework"
+      "category": "framework",
+      "highlight": true
     },
     {
       "id": "aspnet-core",
       "name": "ASP.NET Core",
-      "category": "framework"
+      "category": "framework",
+      "highlight": true
     },
     {
       "id": "razor-pages",
@@ -68,12 +74,14 @@
     {
       "id": "react",
       "name": "React",
-      "category": "framework"
+      "category": "framework",
+      "highlight": true
     },
     {
       "id": "react-native",
       "name": "React Native",
-      "category": "framework"
+      "category": "framework",
+      "highlight": true
     },
     {
       "id": "expo",
@@ -103,7 +111,8 @@
     {
       "id": "kafka",
       "name": "Apache Kafka",
-      "category": "tool"
+      "category": "tool",
+      "highlight": true
     },
     {
       "id": "entra-id",
@@ -118,12 +127,14 @@
     {
       "id": "docker",
       "name": "Docker",
-      "category": "tool"
+      "category": "tool",
+      "highlight": true
     },
     {
       "id": "kubernetes",
       "name": "Kubernetes",
-      "category": "tool"
+      "category": "tool",
+      "highlight": true
     },
     {
       "id": "argocd",
@@ -133,7 +144,8 @@
     {
       "id": "github-actions",
       "name": "GitHub Actions",
-      "category": "tool"
+      "category": "tool",
+      "highlight": true
     },
     {
       "id": "grafana",
@@ -143,7 +155,8 @@
     {
       "id": "git",
       "name": "Git",
-      "category": "tool"
+      "category": "tool",
+      "highlight": true
     },
     {
       "id": "firebase",

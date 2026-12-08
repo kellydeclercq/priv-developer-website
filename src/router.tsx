@@ -1,6 +1,12 @@
 import { createBrowserRouter } from 'react-router'
 import Layout from './components/Layout.tsx'
-import { homeLoader, projectDetailLoader, projectsLoader, rootLoader } from './loaders.ts'
+import {
+  homeLoader,
+  projectDetailLoader,
+  projectsLoader,
+  rootLoader,
+  skillsLoader,
+} from './loaders.ts'
 import About from './pages/About.tsx'
 import Contact from './pages/Contact.tsx'
 import Home from './pages/Home.tsx'
@@ -25,7 +31,7 @@ export const router = createBrowserRouter([
           { index: true, loader: homeLoader, Component: Home },
           { path: 'projects', loader: projectsLoader, Component: Projects },
           { path: 'projects/:slug', loader: projectDetailLoader, Component: ProjectDetail },
-          { path: 'skills', Component: Skills },
+          { path: 'skills', loader: skillsLoader, Component: Skills },
           { path: 'about', Component: About },
           { path: 'contact', Component: Contact },
           { path: '*', Component: NotFound },
