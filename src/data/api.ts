@@ -1,50 +1,57 @@
-import { isFirebaseConfigured } from '../firebase/config.ts'
-import { fetchProfile, fetchPublishedProjects, fetchSkills } from '../firebase/firestore.ts'
-import type { Profile, Project, Skill } from '../types'
+import { isFirebaseConfigured } from '../env.ts'
+import type { Content, Profile, Project, Skill } from '../types'
 import * as mock from './mock.ts'
 
-// The only place the pages get data from: Firestore when it is configured,
-// otherwise the sample data in mock.ts.
+// The only place the pages get data from: the site's own /api/content endpoint (which reads
+// Firestore on the server), or the sample data in mock.ts when Firebase isn't configured.
+// The browser never talks to Firestore directly, so networks that block Google's database
+// domain still see the content.
 
 if (!isFirebaseConfigured && import.meta.env.DEV) {
   console.info('[data] Firebase is not configured: using sample data from src/data/mock.ts')
 }
 
-// Content changes rarely, so each collection is fetched once per visit and reused
-// when the visitor navigates between pages.
-const cache = new Map<string, Promise<unknown>>()
+// Content changes rarely, so it is fetched once per visit and reused between pages.
+let content: Promise<Content> | undefined
+// After an admin edit, skip the CDN's 60-second cache once, so the change shows right away.
+let bypassCdnCache = false
 
 /** Forget cached content, e.g. after the admin saved a change. */
 export function clearDataCache() {
-  cache.clear()
+  content = undefined
+  bypassCdnCache = true
 }
 
-function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
-  let promise = cache.get(key) as Promise<T> | undefined
-  if (!promise) {
-    promise = load()
-    cache.set(key, promise)
-    // Don't keep a failed request around: let the next navigation try again.
-    promise.catch(() => cache.delete(key))
+async function fetchContent(): Promise<Content> {
+  if (!isFirebaseConfigured) {
+    return { profile: mock.profile, skills: mock.skills, projects: mock.projects }
   }
-  return promise
+  const url = bypassCdnCache ? `/api/content?fresh=${Date.now()}` : '/api/content'
+  bypassCdnCache = false
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`Could not load content (HTTP ${res.status}).`)
+  return (await res.json()) as Content
 }
 
-export function getProfile(): Promise<Profile> {
-  return cached('profile', async () => (isFirebaseConfigured ? fetchProfile() : mock.profile))
+function loadContent(): Promise<Content> {
+  if (!content) {
+    content = fetchContent()
+    // Don't keep a failed request around: let the next navigation try again.
+    content.catch(() => (content = undefined))
+  }
+  return content
 }
 
-export function getSkills(): Promise<Skill[]> {
-  return cached('skills', async () => (isFirebaseConfigured ? fetchSkills() : mock.skills))
+export async function getProfile(): Promise<Profile> {
+  return (await loadContent()).profile
 }
 
-export function getProjects(): Promise<Project[]> {
-  return cached('projects', async () => {
-    const projects = isFirebaseConfigured
-      ? await fetchPublishedProjects()
-      : mock.projects.filter((p) => p.published)
-    return projects.sort((a, b) => a.order - b.order)
-  })
+export async function getSkills(): Promise<Skill[]> {
+  return (await loadContent()).skills
+}
+
+export async function getProjects(): Promise<Project[]> {
+  return (await loadContent()).projects.filter((p) => p.published).sort((a, b) => a.order - b.order)
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | undefined> {

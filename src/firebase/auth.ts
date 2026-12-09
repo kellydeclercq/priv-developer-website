@@ -9,7 +9,8 @@ import {
   type Auth,
   type User,
 } from 'firebase/auth'
-import { getApp, useEmulators } from './config.ts'
+import { useEmulators } from '../env.ts'
+import { getApp } from './config.ts'
 
 let auth: Auth | undefined
 

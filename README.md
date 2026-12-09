@@ -33,6 +33,7 @@ yarn dev
 ## Project structure
 
 ```
+api/           Vercel functions: content.ts serves the public content
 src/
   admin/       Admin pages at /admin: sign-in, project list, project form
   components/  Shared UI (Layout, Navbar, Footer, ...)
@@ -45,8 +46,16 @@ tests/         Firestore security rules tests
 
 ## Firebase / Firestore
 
-Content (profile, skills, projects) lives in Firestore. Without Firebase config in `.env.local`
-the site uses the sample data in `src/data/mock.ts`, so it always runs.
+Content (profile, skills, projects) lives in Firestore. Public pages don't talk to Firestore
+directly: they fetch `/api/content`, a Vercel function (`api/content.ts`) that reads Firestore
+on the server. Visitors only contact the site's own domain, so networks that block
+`firestore.googleapis.com` (schools, companies, ad blockers) still see the content. Vercel's CDN
+caches the answer for 60 seconds; after an admin edit the site skips that cache once.
+`yarn dev` serves the same function (see `vite.config.ts`).
+
+The admin pages (`/admin`) still use Firebase Auth and Firestore directly.
+
+Without Firebase config in `.env.local` the site uses the sample data in `src/data/mock.ts`.
 
 | Command             | What it does                                                   |
 | ------------------- | -------------------------------------------------------------- |

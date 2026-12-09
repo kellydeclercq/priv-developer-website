@@ -66,3 +66,6 @@ export type Education = {
   startDate: string
   endDate?: string
 }
+
+/** Everything the public pages show, as served by /api/content. */
+export type Content = { profile: Profile; skills: Skill[]; projects: Project[] }

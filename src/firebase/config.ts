@@ -1,8 +1,10 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app'
 import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore/lite'
+import { useEmulators } from '../env.ts'
 
 // These values are not secret: Firestore security rules protect the data.
 // They live in .env.local (locally) and in Vercel's environment variables (production).
+// Used by the admin pages; public pages get their content from /api/content.
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -11,11 +13,6 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
-
-export const useEmulators = import.meta.env.VITE_USE_EMULATORS === 'true'
-
-/** True when Firestore can be used: real config is set, or the local emulator is on. */
-export const isFirebaseConfigured = useEmulators || Boolean(firebaseConfig.projectId)
 
 let app: FirebaseApp | undefined
 let db: Firestore | undefined
