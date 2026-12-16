@@ -34,6 +34,29 @@
   background-size: 560px 280px;
 }
 
+/* Screenshot placeholder: tiled stars on top of ONE gradient that is stretched, not tiled.
+   (Stacking bg-starfield and bg-linear-* tiles the gradient into visible blocks.) */
+@utility bg-cover-placeholder {
+  background-color: var(--color-space-900);
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, #ffffffcc, transparent),
+    radial-gradient(1px 1px at 180px 140px, #ffffff88, transparent),
+    radial-gradient(1.5px 1.5px at 300px 40px, #a5f3fc, transparent),
+    radial-gradient(1px 1px at 420px 220px, #ffffff99, transparent),
+    radial-gradient(1px 1px at 520px 90px, #f0abfc, transparent),
+    radial-gradient(ellipse at 50% 45%, #22d3ee1f, transparent 60%),
+    linear-gradient(135deg, #0e1a3a, #1a0b2e);
+  background-size:
+    560px 280px,
+    560px 280px,
+    560px 280px,
+    560px 280px,
+    560px 280px,
+    100% 100%,
+    100% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat;
+}
+
 @layer base {
   html {
     @apply bg-space-950 font-sans text-slate-300 antialiased;

@@ -57,10 +57,10 @@ export default function ProjectDetail() {
             className="block size-full cursor-zoom-in"
             aria-label={`View screenshot full screen: ${project.images[0].alt}`}
           >
-            <ProjectCover image={project.images[0]} title={project.title} eager />
+            <ProjectCover image={project.images[0]} title={project.title} hero />
           </button>
         ) : (
-          <ProjectCover title={project.title} />
+          <ProjectCover title={project.title} hero />
         )}
       </div>
 
