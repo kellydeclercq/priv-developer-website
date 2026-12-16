@@ -1,5 +1,5 @@
 import { data, type LoaderFunctionArgs } from 'react-router'
-import { getProfile, getProjects, getSkills } from './data/api.ts'
+import { getAbout, getProfile, getProjects, getSkills } from './data/api.ts'
 import type { Project, Skill } from './types'
 
 export async function rootLoader() {
@@ -46,6 +46,10 @@ export async function skillsLoader() {
       .map((skill) => ({ skill, projects: projects.filter((p) => p.skillIds.includes(skill.id)) })),
     unused: skills.filter((s) => !usage.has(s.id)).sort(byName),
   }
+}
+
+export async function aboutLoader() {
+  return { about: await getAbout() }
 }
 
 export async function projectsLoader() {

@@ -1,5 +1,5 @@
 /**
- * GET /api/content → { profile, skills, projects } (published projects only).
+ * GET /api/content → { profile, about, skills, projects } (published projects only).
  *
  * Runs on Vercel (and inside `yarn dev`, see vite.config.ts). Visitors' browsers only talk to
  * the site's own domain; this function talks to Firestore. That keeps the site working on
@@ -21,7 +21,7 @@ import {
   type DocumentSnapshot,
   type Firestore,
 } from 'firebase/firestore/lite'
-import type { Content, Profile, Project, Skill } from '../src/types/index.ts'
+import type { About, Content, Profile, Project, Skill } from '../src/types/index.ts'
 
 let db: Firestore | undefined
 
@@ -54,8 +54,9 @@ function withId<T>(snap: DocumentSnapshot): T {
 
 export async function loadContent(): Promise<Content> {
   const db = getDb()
-  const [profileSnap, skillsSnap, projectsSnap] = await Promise.all([
+  const [profileSnap, aboutSnap, skillsSnap, projectsSnap] = await Promise.all([
     getDoc(doc(db, 'profile', 'main')),
+    getDoc(doc(db, 'profile', 'about')),
     getDocs(collection(db, 'skills')),
     // The security rules only allow public queries that filter on published == true.
     getDocs(query(collection(db, 'projects'), where('published', '==', true))),
@@ -63,6 +64,8 @@ export async function loadContent(): Promise<Content> {
   if (!profileSnap.exists()) throw new Error('Firestore document profile/main is missing.')
   return {
     profile: profileSnap.data() as Profile,
+    // Optional: the About page shows a placeholder until this document exists.
+    about: aboutSnap.exists() ? (aboutSnap.data() as About) : undefined,
     skills: skillsSnap.docs.map((d) => withId<Skill>(d)),
     projects: projectsSnap.docs.map((d) => withId<Project>(d)).sort((a, b) => a.order - b.order),
   }

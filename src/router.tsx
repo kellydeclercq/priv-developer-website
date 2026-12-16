@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import Layout from './components/Layout.tsx'
 import {
+  aboutLoader,
   homeLoader,
   projectDetailLoader,
   projectsLoader,
@@ -32,7 +33,7 @@ export const router = createBrowserRouter([
           { path: 'projects', loader: projectsLoader, Component: Projects },
           { path: 'projects/:slug', loader: projectDetailLoader, Component: ProjectDetail },
           { path: 'skills', loader: skillsLoader, Component: Skills },
-          { path: 'about', Component: About },
+          { path: 'about', loader: aboutLoader, Component: About },
           { path: 'contact', Component: Contact },
           { path: '*', Component: NotFound },
         ],
@@ -47,6 +48,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         lazy: async () => ({ Component: (await import('./admin/ProjectList.tsx')).default }),
+      },
+      {
+        path: 'about',
+        lazy: async () => ({ Component: (await import('./admin/AboutEditor.tsx')).default }),
       },
       {
         path: 'projects/new',

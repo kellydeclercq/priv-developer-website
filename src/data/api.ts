@@ -1,5 +1,5 @@
 import { isFirebaseConfigured } from '../env.ts'
-import type { Content, Profile, Project, Skill } from '../types'
+import type { About, Content, Profile, Project, Skill } from '../types'
 import * as mock from './mock.ts'
 
 // The only place the pages get data from: the site's own /api/content endpoint (which reads
@@ -24,7 +24,12 @@ export function clearDataCache() {
 
 async function fetchContent(): Promise<Content> {
   if (!isFirebaseConfigured) {
-    return { profile: mock.profile, skills: mock.skills, projects: mock.projects }
+    return {
+      profile: mock.profile,
+      about: mock.about,
+      skills: mock.skills,
+      projects: mock.projects,
+    }
   }
   const url = bypassCdnCache ? `/api/content?fresh=${Date.now()}` : '/api/content'
   bypassCdnCache = false
@@ -44,6 +49,11 @@ function loadContent(): Promise<Content> {
 
 export async function getProfile(): Promise<Profile> {
   return (await loadContent()).profile
+}
+
+/** The About page content; undefined until profile/about exists in Firestore. */
+export async function getAbout(): Promise<About | undefined> {
+  return (await loadContent()).about
 }
 
 export async function getSkills(): Promise<Skill[]> {

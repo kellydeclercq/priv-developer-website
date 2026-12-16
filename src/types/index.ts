@@ -50,6 +50,8 @@ export type Profile = {
   githubUrl: string
   linkedinUrl?: string
   openToWork: boolean
+  /** One line on the kind of role you want; shown on the Contact page and in the contact block. */
+  lookingFor?: string
 }
 
 export type Experience = {
@@ -70,5 +72,36 @@ export type Education = {
   endDate?: string
 }
 
+/** A "read more" link: a site path (/projects/…) or an https URL. */
+export type AboutLink = { label: string; to: string }
+
+export type AboutFact = { label: string; value: string }
+
+export type AboutCard = { title: string; text: string; link?: AboutLink }
+
+export type AboutStep = {
+  when: string
+  title: string
+  place?: string
+  text: string
+  link?: AboutLink
+}
+
+export const aboutIcons = ['dance', 'mountain', 'language', 'heart', 'code', 'star'] as const
+export type AboutIcon = (typeof aboutIcons)[number]
+
+export type AboutHobby = AboutCard & { icon: AboutIcon }
+
+/** The About page, stored in Firestore at profile/about. */
+export type About = {
+  /** Paragraphs separated by a blank line. */
+  intro: string
+  facts: AboutFact[]
+  strengths: AboutCard[]
+  /** Newest first. */
+  journey: AboutStep[]
+  beyondCode: AboutHobby[]
+}
+
 /** Everything the public pages show, as served by /api/content. */
-export type Content = { profile: Profile; skills: Skill[]; projects: Project[] }
+export type Content = { profile: Profile; about?: About; skills: Skill[]; projects: Project[] }

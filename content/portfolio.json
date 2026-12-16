@@ -241,10 +241,10 @@
   ],
   "projects": [
     {
-      "title": "Perimeter Punches",
-      "slug": "perimeter-punches",
-      "summary": "Real-time factory perimeter badge-swipe dashboard giving HR and production supervisors live attendance visibility at Volvo Car Gent.",
-      "description": "Production supervisors and the People Experience (HR) team at Volvo Car Gent lacked immediate, consolidated visibility into OnGuard factory perimeter badge swipes, making real-time floor presence tracking and attendance verification slow across shifts.\n\nBuilt and deployed a secure internal web application during my 100-hour graduation internship in the People Experience IT team. As full-stack developer, I engineered an ASP.NET Core Razor Pages application that consumes real-time Apache Kafka swipe events, enriches employee records via Volvo's HR Service Layer (SAP SuccessFactors) and Microsoft Graph API, authenticates users with Microsoft Entra ID, and runs on Kubernetes with GitHub Actions CI/CD, ArgoCD, and Grafana monitoring.",
+      "title": "Real-time punches dashboard for Volvo Cars",
+      "slug": "volvo-punches-dashboard",
+      "summary": "Internal real-time dashboard that gives HR and production supervisors at Volvo Cars live insight into badge punches.",
+      "description": "Production supervisors and the People Experience (HR) team at Volvo Cars Ghent had no immediate, consolidated view of badge punches. That made real-time presence tracking and attendance checks across shifts slow.\n\nDuring my graduation internship in the People Experience IT team I am building a secure internal web application for them. As full-stack developer I work on an ASP.NET Core Razor Pages application that consumes real-time Apache Kafka events, enriches employee data from internal HR systems and Microsoft Graph API, authenticates users with Microsoft Entra ID, and runs on Kubernetes with GitHub Actions CI/CD, ArgoCD and Grafana monitoring. It is an internal project, so there is no public code or screenshots.",
       "whatILearned": [
         "Designing event-driven enterprise integrations with Apache Kafka and C# (.NET).",
         "Implementing corporate identity and role-based access using Microsoft Entra ID and Microsoft Graph API.",

@@ -1,10 +1,14 @@
 import type { User } from 'firebase/auth'
 import { useState } from 'react'
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { signInWithGoogle, signOutAdmin } from '../firebase/auth.ts'
 import { buttonClass } from './styles.ts'
 import { ErrorMessage, Panel } from './ui.tsx'
 import { useAdminSession } from './useAdminSession.ts'
+
+function adminNavClass({ isActive }: { isActive: boolean }) {
+  return `pointer-coarse:py-2 ${isActive ? 'text-cyan-300' : 'text-slate-300 hover:text-cyan-300'}`
+}
 
 export default function AdminLayout() {
   const session = useAdminSession()
@@ -22,6 +26,16 @@ export default function AdminLayout() {
             Admin
           </Link>
           <div className="flex flex-wrap items-center gap-4 text-sm">
+            {session.status === 'admin' && (
+              <>
+                <NavLink to="/admin" end className={adminNavClass}>
+                  Projects
+                </NavLink>
+                <NavLink to="/admin/about" className={adminNavClass}>
+                  About page
+                </NavLink>
+              </>
+            )}
             <Link to="/" className="text-slate-300 hover:text-cyan-300">
               View site
             </Link>

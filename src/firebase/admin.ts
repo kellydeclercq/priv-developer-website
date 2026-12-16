@@ -10,7 +10,7 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore/lite'
-import type { Project } from '../types'
+import type { About, Project } from '../types'
 import { getDb } from './config.ts'
 import { COLLECTIONS } from './firestore.ts'
 
@@ -49,6 +49,16 @@ export async function saveProject(id: string | undefined, data: ProjectInput): P
   }
   const ref = await addDoc(collection(getDb(), COLLECTIONS.projects), clean(data))
   return ref.id
+}
+
+/** The About page document (profile/about), or undefined if it was never saved. */
+export async function fetchAbout(): Promise<About | undefined> {
+  const snap = await getDoc(doc(getDb(), COLLECTIONS.profile, 'about'))
+  return snap.exists() ? (snap.data() as About) : undefined
+}
+
+export function saveAbout(about: About) {
+  return setDoc(doc(getDb(), COLLECTIONS.profile, 'about'), about)
 }
 
 export function setProjectPublished(id: string, published: boolean) {
