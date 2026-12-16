@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { formatPeriod, skillsFor, statusLabel } from '../data/format.ts'
 import type { Project, Skill } from '../types'
 import ExternalLink from './ExternalLink.tsx'
+import ProjectCover from './ProjectCover.tsx'
 import SkillChip from './SkillChip.tsx'
 
 type Props = { project: Project; skills: Skill[] }
@@ -11,15 +12,14 @@ export default function ProjectStoryCard({ project, skills }: Props) {
   const repo = project.repoUrls[0]
   return (
     <article className="border-line bg-space-900/80 flex flex-wrap gap-6 rounded-2xl border p-5 sm:gap-8 sm:p-7">
+      {/* Same destination as the title link, so it's skipped by keyboard and screen readers. */}
       <Link
         to={`/projects/${project.slug}`}
-        className="border-line flex min-h-48 flex-[1_1_380px] items-center justify-center overflow-hidden rounded-xl border bg-linear-135 from-[#0e1a3a] to-[#1a0b2e] text-sm text-slate-500 sm:min-h-60"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="border-line block aspect-[16/10] flex-[1_1_380px] self-start overflow-hidden rounded-xl border transition-colors hover:border-cyan-400/60"
       >
-        {project.coverImage ? (
-          <img src={project.coverImage} alt="" className="size-full object-cover" />
-        ) : (
-          <span>[Screenshot]</span>
-        )}
+        <ProjectCover image={project.images[0]} title={project.title} />
       </Link>
 
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">

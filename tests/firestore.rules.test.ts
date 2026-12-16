@@ -134,6 +134,15 @@ describe('admins', () => {
     await deleteDoc(doc(admin, 'projects/new'))
   })
 
+  test('can save a project with screenshots', async () => {
+    const images = [
+      { src: '/projects/new-project/cover.webp', alt: 'Dashboard overview' },
+      { src: 'https://example.com/shot.webp', alt: 'Detail view' },
+    ]
+    await setDoc(doc(admin, 'projects/with-images'), { ...validProject, images })
+    await deleteDoc(doc(admin, 'projects/with-images'))
+  })
+
   test('cannot save an invalid project', async () => {
     const bad = [
       { ...validProject, title: '' },
@@ -141,6 +150,11 @@ describe('admins', () => {
       { ...validProject, status: 'done' },
       { ...validProject, startDate: '2025-13' },
       { ...validProject, published: 'yes' },
+      { ...validProject, images: ['/projects/x.webp'] },
+      { ...validProject, images: [{ src: '/projects/x.webp', alt: '' }] },
+      { ...validProject, images: [{ src: 'javascript:alert(1)', alt: 'x' }] },
+      { ...validProject, images: [{ src: '/a.webp', alt: 'ok' }, { src: '/b.webp' }] },
+      { ...validProject, images: Array(11).fill({ src: '/a.webp', alt: 'a' }) },
     ]
     for (const project of bad) {
       await assert.rejects(setDoc(doc(admin, 'projects/bad'), project), denied)

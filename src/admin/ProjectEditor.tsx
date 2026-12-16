@@ -9,7 +9,7 @@ import {
   type ProjectInput,
 } from '../firebase/admin.ts'
 import { fetchSkills } from '../firebase/firestore.ts'
-import type { Project, ProjectStatus, RepoLink, Skill } from '../types'
+import type { Project, ProjectImage, ProjectStatus, RepoLink, Skill } from '../types'
 import { buttonClass, inputClass } from './styles.ts'
 import { ErrorMessage, Field, Panel } from './ui.tsx'
 
@@ -24,7 +24,7 @@ type Form = {
   skillIds: string[]
   repoUrls: RepoLink[]
   liveUrl: string
-  coverImage: string
+  images: ProjectImage[]
   status: ProjectStatus
   startDate: string
   endDate: string
@@ -55,7 +55,7 @@ function emptyForm(order: number): Form {
     skillIds: [],
     repoUrls: [{ label: 'GitHub repo', url: '' }],
     liveUrl: '',
-    coverImage: '',
+    images: [],
     status: 'finished',
     startDate: '',
     endDate: '',
@@ -78,7 +78,7 @@ function toForm(p: Project): Form {
     skillIds: p.skillIds,
     repoUrls: p.repoUrls.length > 0 ? p.repoUrls : [{ label: 'GitHub repo', url: '' }],
     liveUrl: p.liveUrl ?? '',
-    coverImage: p.coverImage ?? '',
+    images: p.images,
     status: p.status,
     startDate: p.startDate,
     endDate: p.endDate ?? '',
@@ -88,7 +88,7 @@ function toForm(p: Project): Form {
   }
 }
 
-function toProject(form: Form, images: string[]): ProjectInput {
+function toProject(form: Form): ProjectInput {
   return {
     title: form.title.trim(),
     slug: form.slug.trim(),
@@ -103,8 +103,9 @@ function toProject(form: Form, images: string[]): ProjectInput {
       .map((r) => ({ label: r.label.trim() || 'Repository', url: r.url.trim() }))
       .filter((r) => r.url),
     liveUrl: form.liveUrl.trim() || undefined,
-    coverImage: form.coverImage.trim() || undefined,
-    images,
+    images: form.images
+      .map((image) => ({ src: image.src.trim(), alt: image.alt.trim() }))
+      .filter((image) => image.src),
     status: form.status,
     startDate: form.startDate,
     endDate: form.endDate || undefined,
@@ -120,7 +121,6 @@ export default function ProjectEditor() {
   const isNew = !id
 
   const [form, setForm] = useState<Form>()
-  const [images, setImages] = useState<string[]>([])
   const [skills, setSkills] = useState<Skill[]>([])
   const [otherSlugs, setOtherSlugs] = useState<string[]>([])
   const [slugEdited, setSlugEdited] = useState(!isNew)
@@ -138,7 +138,6 @@ export default function ProjectEditor() {
         if (id && !project) return setError('This project does not exist (anymore).')
         setSkills(allSkills.sort((a, b) => a.name.localeCompare(b.name)))
         setOtherSlugs(all.filter((p) => p.id !== id).map((p) => p.slug))
-        setImages(project?.images ?? [])
         setForm(project ? toForm(project) : emptyForm(Math.max(0, ...all.map((p) => p.order)) + 1))
       } catch (err) {
         setError(`Could not load: ${String(err)}`)
@@ -175,6 +174,24 @@ export default function ProjectEditor() {
     if (otherSlugs.includes(f.slug)) return `Another project already uses the URL name "${f.slug}".`
     if (!f.startDate) return 'Choose a start month.'
     if (f.endDate && f.endDate < f.startDate) return 'The end month is before the start month.'
+    const images = f.images.filter((image) => image.src.trim())
+    if (images.length > 10) return 'A project can have at most 10 screenshots.'
+    for (const [i, image] of images.entries()) {
+      if (!/^(\/|https:\/\/)./.test(image.src.trim()))
+        return `Screenshot ${i + 1}: the path must start with / (a file in public/) or https://.`
+      if (!image.alt.trim()) return `Screenshot ${i + 1}: describe what it shows (alt text).`
+    }
+  }
+
+  function updateImage(index: number, changes: Partial<ProjectImage>) {
+    update({ images: form!.images.map((img, i) => (i === index ? { ...img, ...changes } : img)) })
+  }
+
+  /** Moves a screenshot up (-1) or down (+1); the first one is the cover. */
+  function moveImage(index: number, step: -1 | 1) {
+    const images = [...form!.images]
+    ;[images[index], images[index + step]] = [images[index + step], images[index]]
+    update({ images })
   }
 
   async function handleSubmit(event: FormEvent) {
@@ -184,7 +201,7 @@ export default function ProjectEditor() {
     setError(undefined)
     setSaving(true)
     try {
-      await saveProject(id, toProject(form!, images))
+      await saveProject(id, toProject(form!))
       clearDataCache()
       navigate('/admin')
     } catch (err) {
@@ -353,18 +370,85 @@ export default function ProjectEditor() {
             onChange={(e) => update({ liveUrl: e.target.value })}
           />
         </Field>
-        <Field
-          label="Cover image URL"
-          hint="Image uploads come later; for now paste a link to an image."
-        >
-          <input
-            type="url"
-            className={inputClass}
-            placeholder="https://…"
-            value={form.coverImage}
-            onChange={(e) => update({ coverImage: e.target.value })}
-          />
-        </Field>
+      </Panel>
+
+      <Panel title="Screenshots">
+        <p className="text-sm text-slate-400">
+          Put the files in{' '}
+          <code className="text-cyan-200">public/projects/{form.slug || '…'}/</code> and push them;
+          fill in the path below, e.g.{' '}
+          <code className="text-cyan-200">/projects/{form.slug || '…'}/cover.webp</code>. The first
+          screenshot is the cover. Use WebP, about 1600 px wide, preferably under 300 KB.
+        </p>
+        {form.images.map((image, index) => (
+          <div
+            key={index}
+            className="border-line flex flex-wrap items-start gap-4 rounded-xl border p-4"
+          >
+            <div className="bg-space-950 border-line flex aspect-[16/10] w-40 shrink-0 items-center justify-center overflow-hidden rounded-lg border text-xs text-slate-500">
+              {image.src.trim() ? (
+                <img src={image.src.trim()} alt="" className="size-full object-cover object-top" />
+              ) : (
+                'Preview'
+              )}
+            </div>
+            <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-3">
+              <Field label={index === 0 ? 'Path (cover)' : 'Path'}>
+                <input
+                  className={inputClass}
+                  placeholder={`/projects/${form.slug || 'my-project'}/${index === 0 ? 'cover' : index + 1}.webp`}
+                  value={image.src}
+                  onChange={(e) => updateImage(index, { src: e.target.value })}
+                />
+              </Field>
+              <Field label="Alt text" hint="What the screenshot shows, for screen readers.">
+                <input
+                  className={inputClass}
+                  maxLength={200}
+                  value={image.alt}
+                  onChange={(e) => updateImage(index, { alt: e.target.value })}
+                />
+              </Field>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className={buttonClass()}
+                  disabled={index === 0}
+                  onClick={() => moveImage(index, -1)}
+                  aria-label={`Move screenshot ${index + 1} up`}
+                >
+                  ↑ Up
+                </button>
+                <button
+                  type="button"
+                  className={buttonClass()}
+                  disabled={index === form.images.length - 1}
+                  onClick={() => moveImage(index, 1)}
+                  aria-label={`Move screenshot ${index + 1} down`}
+                >
+                  ↓ Down
+                </button>
+                <button
+                  type="button"
+                  className={buttonClass('danger')}
+                  onClick={() => update({ images: form.images.filter((_, i) => i !== index) })}
+                  aria-label={`Remove screenshot ${index + 1}`}
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+        {form.images.length < 10 && (
+          <button
+            type="button"
+            className={`${buttonClass()} self-start`}
+            onClick={() => update({ images: [...form.images, { src: '', alt: '' }] })}
+          >
+            + Add screenshot
+          </button>
+        )}
       </Panel>
 
       <Panel title="Status and visibility">

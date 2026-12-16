@@ -2,6 +2,9 @@
 
 export type RepoLink = { label: string; url: string }
 
+/** A screenshot: `src` is a path in public/ (e.g. /projects/my-app/cover.webp) or a URL. */
+export type ProjectImage = { src: string; alt: string }
+
 export type ProjectStatus = 'finished' | 'in-progress' | 'archived'
 
 export type Project = {
@@ -14,8 +17,8 @@ export type Project = {
   skillIds: string[]
   repoUrls: RepoLink[]
   liveUrl?: string
-  coverImage?: string
-  images: string[]
+  /** Screenshots; the first one is the cover. */
+  images: ProjectImage[]
   status: ProjectStatus
   featured: boolean
   order: number

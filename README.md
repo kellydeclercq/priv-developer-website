@@ -76,6 +76,23 @@ shape. The `admins` collection can't be changed from the browser: add admins in 
 Go to `/admin` and sign in with Google. There you can create, edit, publish/unpublish and delete
 projects. A new account first needs an `admins/{uid}` document; the page shows the UID to use.
 
+## Project screenshots
+
+Screenshots live in the repo and are served from the site's own domain (never blocked by
+school or company networks). One folder per project, named after its URL name (slug):
+
+```
+public/projects/nordictrails/cover.webp   → /projects/nordictrails/cover.webp
+public/projects/nordictrails/2.webp
+```
+
+Commit and push the files, then add the paths and alt text to the project in `/admin` →
+Screenshots. The first screenshot is the cover; up to 10 per project.
+
+- Format: WebP (convert PNG/JPG at https://squoosh.app)
+- Size: about 1600 px wide, preferably under 300 KB
+- Animated demos: a short muted MP4 instead of a GIF
+
 ## Deploying
 
 Import the repo in Vercel (it detects Vite automatically) and add the `VITE_FIREBASE_*`

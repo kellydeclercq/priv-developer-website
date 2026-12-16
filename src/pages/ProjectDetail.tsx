@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { Link, useLoaderData } from 'react-router'
 import ButtonLink from '../components/ButtonLink.tsx'
 import ExternalLink from '../components/ExternalLink.tsx'
+import ImageLightbox from '../components/ImageLightbox.tsx'
+import ProjectCover from '../components/ProjectCover.tsx'
 import SkillChip from '../components/SkillChip.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
 import { formatPeriod, skillsFor, statusLabel } from '../data/format.ts'
@@ -13,6 +16,8 @@ export default function ProjectDetail() {
   const { project, skills, previous, next } = useLoaderData<typeof projectDetailLoader>()
   const [problem, built] = project.description.split('\n\n')
   const repo = project.repoUrls[0]
+  // Which screenshot is open full-screen, if any.
+  const [viewing, setViewing] = useState<number | null>(null)
 
   return (
     <article className="pt-8 pb-16 sm:pt-12 sm:pb-20">
@@ -44,15 +49,18 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      <div className="border-line mt-8 flex h-52 items-center justify-center overflow-hidden rounded-2xl border bg-linear-135 from-[#0e1a3a] to-[#1a0b2e] text-sm text-slate-500 shadow-[0_0_80px_#22d3ee18] sm:mt-9 sm:h-[420px]">
-        {project.coverImage ? (
-          <img
-            src={project.coverImage}
-            alt={`${project.title} screenshot`}
-            className="size-full object-cover"
-          />
+      <div className="border-line mt-8 h-52 overflow-hidden rounded-2xl border shadow-[0_0_80px_#22d3ee18] sm:mt-9 sm:h-[420px]">
+        {project.images.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => setViewing(0)}
+            className="block size-full cursor-zoom-in"
+            aria-label={`View screenshot full screen: ${project.images[0].alt}`}
+          >
+            <ProjectCover image={project.images[0]} title={project.title} eager />
+          </button>
         ) : (
-          <span>[Cover screenshot or GIF]</span>
+          <ProjectCover title={project.title} />
         )}
       </div>
 
@@ -76,21 +84,26 @@ export default function ProjectDetail() {
               ))}
             </ul>
           </section>
-          {project.images.length > 0 && (
+          {project.images.length > 1 && (
             <section>
               <h2 className="mb-4 text-2xl font-bold">Screenshots</h2>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
-                {project.images.map((src, i) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt={`${project.title} screenshot ${i + 1}`}
-                    className="border-line h-36 w-full rounded-xl border object-cover"
-                  />
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] sm:gap-4">
+                {project.images.map((image, i) => (
+                  <li key={image.src}>
+                    <button
+                      type="button"
+                      onClick={() => setViewing(i)}
+                      className="border-line block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-xl border transition-colors hover:border-cyan-400"
+                      aria-label={`View screenshot ${i + 1} full screen: ${image.alt}`}
+                    >
+                      <ProjectCover image={image} title={project.title} />
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
+          <ImageLightbox images={project.images} index={viewing} onIndexChange={setViewing} />
         </div>
 
         <aside className="flex flex-[1_1_280px] flex-col gap-5">

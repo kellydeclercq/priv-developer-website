@@ -44,6 +44,10 @@
   h3 {
     @apply font-display text-slate-50;
   }
+  /* No page scrolling behind an open image viewer. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-cyan-300;
   }

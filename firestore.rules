@@ -20,6 +20,29 @@ service cloud.firestore {
       return !(field in data) || data[field] is string;
     }
 
+    // A screenshot: a path in the site's public/ folder or an https URL, plus alt text.
+    function isValidImage(image) {
+      return image is map
+        && image.keys().hasOnly(['src', 'alt'])
+        && image.src is string && image.src.matches('^(/|https://).+')
+        && image.alt is string && image.alt.size() > 0 && image.alt.size() <= 200;
+    }
+
+    // Rules have no loops, so each possible position is checked (the list holds at most 10).
+    function hasValidImages(images) {
+      return images is list && images.size() <= 10
+        && (images.size() < 1 || isValidImage(images[0]))
+        && (images.size() < 2 || isValidImage(images[1]))
+        && (images.size() < 3 || isValidImage(images[2]))
+        && (images.size() < 4 || isValidImage(images[3]))
+        && (images.size() < 5 || isValidImage(images[4]))
+        && (images.size() < 6 || isValidImage(images[5]))
+        && (images.size() < 7 || isValidImage(images[6]))
+        && (images.size() < 8 || isValidImage(images[7]))
+        && (images.size() < 9 || isValidImage(images[8]))
+        && (images.size() < 10 || isValidImage(images[9]));
+    }
+
     // Shape of a project document; protects the site from half-filled or broken saves.
     function isValidProject(data) {
       return data.keys().hasAll(['title', 'slug', 'summary', 'description', 'whatILearned',
@@ -32,15 +55,14 @@ service cloud.firestore {
         && data.whatILearned is list && data.whatILearned.size() <= 20
         && data.skillIds is list && data.skillIds.size() <= 30
         && data.repoUrls is list && data.repoUrls.size() <= 10
-        && data.images is list && data.images.size() <= 20
+        && hasValidImages(data.images)
         && data.status in ['finished', 'in-progress', 'archived']
         && data.featured is bool
         && data.published is bool
         && data.order is number
         && isMonth(data.startDate)
         && (!('endDate' in data) || isMonth(data.endDate))
-        && optionalString(data, 'liveUrl')
-        && optionalString(data, 'coverImage');
+        && optionalString(data, 'liveUrl');
     }
 
     match /admins/{uid} {
