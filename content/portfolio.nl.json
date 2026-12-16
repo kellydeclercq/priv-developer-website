@@ -195,6 +195,17 @@
         "De kerstlijst, het formulier om een cadeau met ontvanger en prijs aan te passen, en de lijst met ontvangers",
         "Het verlanglijstje en het formulier om een wens met foto, website en beschrijving aan te passen"
       ]
+    },
+    "local-ai-health-coach": {
+      "title": "Lokale AI-coach voor cyclus en gezondheid",
+      "summary": "Privacyvriendelijke gezondheidsassistent die de fases van de menstruatiecyclus koppelt aan advies over training, voeding en herstel, en volledig lokaal draait.",
+      "description": "Commerciële cyclusapps bewaren gevoelige gezondheidsgegevens in de cloud en geven per fase vooral dezelfde algemene tips. Ze houden geen rekening met wat iemand echt noteert, zoals temperatuur, energie en stemming, of met hoe zwaar een week vol dans, lopen en krachttraining is.\n\nIk zette een lokale assistent op met Ollama voor de taalmodellen en Open WebUI als chatinterface. Je beschrijft je dag in gewone taal; n8n pikt het bericht op, laat het lokale model er gestructureerde gegevens van maken en bewaart die in een lokaal CSV-bestand. Voor advies combineert de assistent de recente gegevens met een kennisbank (RAG) op basis van de vierfasenmethode uit het boek De Cyclus Strategie van Maisie Hill. Geen enkel gezondheidsgegeven verlaat de computer.\n\nDe hele pipeline werkte, maar het advies doorstond de kwaliteitstests niet die ik ervoor had opgezet. De modellen hallucineerden veel, en ook met heel wat verschillende configuraties raakte dat niet opgelost: de lokale modellen die ik gebruikte, zijn algemene tekstmodellen en niet gespecialiseerd in dit soort taken. Daarom heb ik het project gearchiveerd en ben ik beginnen uitzoeken hoe ik zelf een taalmodel kan bouwen. Mijn volgende stap is om me daarvoor in Python te verdiepen.",
+      "whatILearned": [
+        "Een chatassistent koppelen aan echte acties: tool calls in n8n die gewone taal omzetten naar gestructureerde gegevens en die bewaren.",
+        "Met RAG antwoorden baseren op een gekozen bron en die combineren met persoonlijke gegevens.",
+        "Van bij het begin ontwerpen met privacy in gedachten, door gevoelige gegevens en AI-modellen op één toestel te houden.",
+        "AI-output toetsen aan mijn eigen kwaliteitscriteria, en stoppen wanneer die door hallucinaties niet betrouwbaar genoeg blijkt voor gezondheidsadvies."
+      ]
     }
   }
 }

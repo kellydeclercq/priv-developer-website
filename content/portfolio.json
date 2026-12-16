@@ -237,6 +237,11 @@
       "id": "mvvm",
       "name": "MVVM",
       "category": "tool"
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "category": "tool"
     }
   ],
   "projects": [
@@ -534,6 +539,27 @@
       "order": 7,
       "featured": false,
       "published": true
+    },
+    {
+      "title": "Local AI Cycle & Health Coach",
+      "slug": "local-ai-health-coach",
+      "summary": "Privacy-first health assistant that links menstrual cycle phases to advice on training, nutrition and recovery, running entirely on a local machine.",
+      "description": "Commercial cycle trackers store sensitive health data in the cloud and mostly give the same general tips per phase. They don't look at what someone actually logs, such as temperature, energy and mood, or at how heavy a week of dance, running and strength training is.\n\nI set up a local assistant with Ollama for the language models and Open WebUI as the chat interface. You log your day in plain language; n8n picks up the message, has the local model turn it into structured data and saves it in a local CSV file. For advice, the assistant combines recent logs with a knowledge base (RAG) based on the four-phase method from Maisie Hill's book Period Power. No health data leaves the computer.\n\nThe whole pipeline worked, but the advice didn't pass the quality tests I had set up. The models hallucinated a lot, and trying many different configurations didn't solve it: the local models I used are general text models, not specialized in this kind of task. So I archived the project and started researching how to build my own language model. My next step is learning Python in depth for that.",
+      "whatILearned": [
+        "Connecting a chat assistant to real actions: n8n tool calls that turn plain language into structured data and store it.",
+        "Using RAG to base answers on a chosen source and combine it with personal logs.",
+        "Designing for privacy from the start by keeping sensitive data and AI models on one machine.",
+        "Testing AI output against my own quality criteria, and stopping when hallucinations kept it from being reliable enough for health advice."
+      ],
+      "skillIds": ["ollama", "open-webui", "n8n", "rag", "local-llms", "prompt-engineering"],
+      "repoUrls": [],
+      "images": [],
+      "status": "archived",
+      "order": 8,
+      "featured": false,
+      "published": true,
+      "startDate": "2026-06",
+      "endDate": "2026-08"
     }
   ]
 }
