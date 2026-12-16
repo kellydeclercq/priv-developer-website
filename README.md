@@ -35,7 +35,7 @@ yarn dev
 ```
 api/           Vercel functions: content.ts serves the public content
 src/
-  admin/       Admin pages at /admin: sign-in, project list, project form
+  admin/       Admin pages at /admin: sign-in, project list, project form, About editor
   components/  Shared UI (Layout, Navbar, Footer, ...)
   data/        Data access (api.ts), sample data, formatting helpers
   firebase/    Firebase initialization and Firestore queries
@@ -46,7 +46,8 @@ tests/         Firestore security rules tests
 
 ## Firebase / Firestore
 
-Content (profile, skills, projects) lives in Firestore. Public pages don't talk to Firestore
+Content lives in Firestore: `profile/main` (name, links, location, `lookingFor`, ...),
+`profile/about` (the About page text), `skills` and `projects`. Public pages don't talk to Firestore
 directly: they fetch `/api/content`, a Vercel function (`api/content.ts`) that reads Firestore
 on the server. Visitors only contact the site's own domain, so networks that block
 `firestore.googleapis.com` (schools, companies, ad blockers) still see the content. Vercel's CDN
@@ -74,7 +75,8 @@ shape. The `admins` collection can't be changed from the browser: add admins in 
 ## Admin
 
 Go to `/admin` and sign in with Google. There you can create, edit, publish/unpublish and delete
-projects. A new account first needs an `admins/{uid}` document; the page shows the UID to use.
+projects, and edit the About page (`/admin/about`). The profile (`profile/main`) is edited in the
+Firebase console. A new account first needs an `admins/{uid}` document; the page shows the UID to use.
 
 ## Project screenshots
 
