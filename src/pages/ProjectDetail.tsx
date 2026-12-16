@@ -7,6 +7,7 @@ import ProjectCover from '../components/ProjectCover.tsx'
 import SkillChip from '../components/SkillChip.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
 import { formatPeriod, skillsFor } from '../data/format.ts'
+import { usePageTitle } from '../hooks.ts'
 import { useLocale, useT } from '../i18n/hooks.ts'
 import { Link } from '../i18n/links.tsx'
 import type { projectDetailLoader } from '../loaders.ts'
@@ -16,12 +17,16 @@ const sidebarCard = 'rounded-2xl border border-line bg-space-900/80 p-6'
 
 export default function ProjectDetail() {
   const { project, skills, previous, next } = useLoaderData<typeof projectDetailLoader>()
-  const [problem, built] = project.description.split('\n\n')
+  const [problem, ...built] = project.description
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean)
   const repo = project.repoUrls[0]
   // Which screenshot is open full-screen, if any.
   const [viewing, setViewing] = useState<number | null>(null)
   const locale = useLocale()
   const t = useT()
+  usePageTitle(project.title)
 
   return (
     <article className="pt-8 pb-16 sm:pt-12 sm:pb-20">
@@ -76,10 +81,14 @@ export default function ProjectDetail() {
             <h2 className="mb-3 text-2xl font-bold">{t.project.problem}</h2>
             <p className="leading-relaxed text-slate-400">{problem}</p>
           </section>
-          {built && (
-            <section>
-              <h2 className="mb-3 text-2xl font-bold">{t.project.built}</h2>
-              <p className="leading-relaxed text-slate-400">{built}</p>
+          {built.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <h2 className="text-2xl font-bold">{t.project.built}</h2>
+              {built.map((paragraph) => (
+                <p key={paragraph} className="leading-relaxed text-slate-400">
+                  {paragraph}
+                </p>
+              ))}
             </section>
           )}
           <section className="rounded-2xl border border-fuchsia-400/35 bg-fuchsia-950/30 p-6 shadow-[inset_0_0_40px_#e879f91a]">
@@ -127,7 +136,10 @@ export default function ProjectDetail() {
               <ul className="flex flex-col gap-2.5">
                 {project.repoUrls.map((r) => (
                   <li key={r.url + r.label}>
-                    <ExternalLink href={r.url}>{r.label}</ExternalLink>
+                    <ExternalLink href={r.url}>
+                      {/* The admin's default label, in the page's language. */}
+                      {r.label === 'GitHub repo' ? t.project.githubRepo : r.label}
+                    </ExternalLink>
                   </li>
                 ))}
               </ul>

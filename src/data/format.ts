@@ -18,7 +18,9 @@ export function formatPeriod(
   locale: Locale = 'en',
 ): string {
   const start = formatMonth(project.startDate, locale)
-  if (project.endDate) return `${start} – ${formatMonth(project.endDate, locale)}`
+  if (project.endDate && project.endDate !== project.startDate)
+    return `${start} – ${formatMonth(project.endDate, locale)}`
+  if (project.endDate) return start
   return project.status === 'in-progress' ? `${start} – ${messages[locale].common.now}` : start
 }
 

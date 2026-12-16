@@ -6,7 +6,7 @@ import ProjectStoryCard from '../components/ProjectStoryCard.tsx'
 import SkillChip from '../components/SkillChip.tsx'
 import SkillOrbit from '../components/SkillOrbit.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
-import { useProfile } from '../hooks.ts'
+import { usePageTitle, useProfile } from '../hooks.ts'
 import { useT } from '../i18n/hooks.ts'
 import { Link } from '../i18n/links.tsx'
 import type { homeLoader } from '../loaders.ts'
@@ -14,6 +14,7 @@ import type { homeLoader } from '../loaders.ts'
 export default function Home() {
   const profile = useProfile()
   const t = useT()
+  usePageTitle()
   const { featured, skills, orbitOuter, orbitInner } = useLoaderData<typeof homeLoader>()
 
   return (

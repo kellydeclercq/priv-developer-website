@@ -16,6 +16,7 @@ const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     language: 'Language',
+    skipToContent: 'Skip to content',
   },
   common: {
     downloadCv: 'Download CV',
@@ -26,7 +27,7 @@ const en = {
     opensInNewTab: '(opens in a new tab)',
     allProjects: 'All projects',
     whatILearned: 'What I learned',
-    now: 'now',
+    now: 'present',
   },
   status: {
     finished: 'Finished',
@@ -109,8 +110,10 @@ const en = {
     projectNotFoundTitle: 'Project not found',
     projectNotFound: "There's no project at this address.",
     errorTitle: 'Something went wrong',
-    error: 'Please try again or go back to the homepage.',
+    error: "The content couldn't be loaded. Please try again, or go back to the homepage.",
     backHome: 'Back to home',
+    tryAgain: 'Try again',
+    loadFailed: "The content couldn't be loaded. Please try again in a moment.",
   },
 }
 
@@ -127,6 +130,7 @@ const nl: Messages = {
     openMenu: 'Menu openen',
     closeMenu: 'Menu sluiten',
     language: 'Taal',
+    skipToContent: 'Naar de inhoud',
   },
   common: {
     downloadCv: 'Download mijn cv',
@@ -180,7 +184,7 @@ const nl: Messages = {
   },
   skills: {
     title: 'Vaardigheden',
-    intro: 'Bij elke vaardigheid zie je in welke projecten ik ze heb ingezet.',
+    intro: 'Bij elke vaardigheid zie je in welke projecten ik ze heb gebruikt.',
     categories: {
       language: 'Programmeertalen',
       framework: 'Frameworks en libraries',
@@ -220,8 +224,11 @@ const nl: Messages = {
     projectNotFoundTitle: 'Project niet gevonden',
     projectNotFound: 'Op dit adres staat geen project.',
     errorTitle: 'Er ging iets mis',
-    error: 'Probeer het opnieuw of ga terug naar de startpagina.',
+    error:
+      'De inhoud kon niet geladen worden. Probeer het opnieuw of ga terug naar de startpagina.',
     backHome: 'Terug naar de startpagina',
+    tryAgain: 'Opnieuw proberen',
+    loadFailed: 'De inhoud kon niet geladen worden. Probeer het straks opnieuw.',
   },
 }
 

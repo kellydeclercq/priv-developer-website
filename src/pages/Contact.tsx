@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import ButtonLink from '../components/ButtonLink.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
-import { useProfile } from '../hooks.ts'
+import { usePageTitle, useProfile } from '../hooks.ts'
 import { useT } from '../i18n/hooks.ts'
 
 const card = 'border-line bg-space-900/80 rounded-2xl border p-6'
@@ -119,6 +119,7 @@ function displayUrl(url: string) {
 export default function Contact() {
   const profile = useProfile()
   const t = useT()
+  usePageTitle(t.contact.title)
 
   return (
     <div className="pt-10 pb-16 sm:pt-16">

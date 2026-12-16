@@ -5,7 +5,7 @@ import ContactCta from '../components/ContactCta.tsx'
 import ExternalLink from '../components/ExternalLink.tsx'
 import PagePlaceholder from '../components/PagePlaceholder.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
-import { useProfile } from '../hooks.ts'
+import { usePageTitle, useProfile } from '../hooks.ts'
 import { useT } from '../i18n/hooks.ts'
 import { Link } from '../i18n/links.tsx'
 import type { aboutLoader } from '../loaders.ts'
@@ -68,6 +68,7 @@ export default function About() {
   const profile = useProfile()
   const { about } = useLoaderData<typeof aboutLoader>()
   const t = useT()
+  usePageTitle(t.about.title)
 
   if (!about) {
     return <PagePlaceholder title={t.about.placeholderTitle}>{t.about.placeholder}</PagePlaceholder>

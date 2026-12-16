@@ -244,10 +244,10 @@
       "title": "Real-time punches dashboard for Volvo Cars",
       "slug": "volvo-punches-dashboard",
       "summary": "Internal real-time dashboard that gives HR and production supervisors at Volvo Cars live insight into badge punches.",
-      "description": "Production supervisors and the People Experience (HR) team at Volvo Cars Ghent had no immediate, consolidated view of badge punches. That made real-time presence tracking and attendance checks across shifts slow.\n\nDuring my graduation internship in the People Experience IT team I am building a secure internal web application for them. As full-stack developer I work on an ASP.NET Core Razor Pages application that consumes real-time Apache Kafka events, enriches employee data from internal HR systems and Microsoft Graph API, authenticates users with Microsoft Entra ID, and runs on Kubernetes with GitHub Actions CI/CD, ArgoCD and Grafana monitoring. It is an internal project, so there is no public code or screenshots.",
+      "description": "Production supervisors and the People Experience (HR) team at Volvo Cars Ghent had no immediate, consolidated view of badge punches. That made real-time presence tracking and attendance checks across shifts slow.\n\nDuring my graduation internship in the People Experience IT team, I am building a secure internal web application for HR and production. As full-stack developer I work on an ASP.NET Core Razor Pages application that consumes real-time Apache Kafka events, enriches employee data from internal HR systems and Microsoft Graph API, authenticates users with Microsoft Entra ID, and runs on Kubernetes with GitHub Actions CI/CD, ArgoCD and Grafana monitoring. It is an internal project, so the code and screenshots are not public.",
       "whatILearned": [
         "Designing event-driven enterprise integrations with Apache Kafka and C# (.NET).",
-        "Implementing corporate identity and role-based access using Microsoft Entra ID and Microsoft Graph API.",
+        "Implementing company sign-in and role-based access with Microsoft Entra ID and Microsoft Graph API.",
         "Deploying and observing production workloads on Kubernetes using ArgoCD, GitHub Actions, and Grafana."
       ],
       "skillIds": [
@@ -276,7 +276,7 @@
       "title": "HabitPaws",
       "slug": "habitpaws",
       "summary": "Cross-platform mobile app combining daily habit tracking with virtual dog care to turn personal routines into engaging daily interactions.",
-      "description": "Traditional habit trackers often feel repetitive and clinical, causing users to lose motivation after a few days. Users looking to build consistent daily routines needed an emotionally rewarding feedback loop that ties real-world habit completion to caring for a virtual companion.\n\nDeveloped a cross-platform mobile application for iOS and Android using React Native and Expo (Expo Router). I architected the client state with Zustand, server synchronization with TanStack Query, strict schema validation with Zod and React Hook Form, animated pet interactions with Lottie (lottie-react-native), and cloud persistence and authentication via Firebase Auth and Cloud Firestore.",
+      "description": "Traditional habit trackers often feel repetitive and clinical, causing users to lose motivation after a few days. Users looking to build consistent daily routines needed an emotionally rewarding feedback loop that ties real-world habit completion to caring for a virtual companion.\n\nI developed a cross-platform mobile app for iOS and Android with React Native and Expo (Expo Router). I set up client state with Zustand, server synchronization with TanStack Query, strict schema validation with Zod and React Hook Form, animated pet interactions with Lottie (lottie-react-native), and cloud storage and authentication with Firebase Auth and Cloud Firestore.",
       "whatILearned": [
         "Building performant cross-platform mobile interfaces and navigation flows with React Native, Expo, and TypeScript.",
         "Managing complex client and server state cleanly with Zustand, TanStack Query, and Cloud Firestore.",
@@ -305,7 +305,7 @@
       "title": "Local AI Application & Cover Letter Pipeline",
       "slug": "local-ai-job-workflow",
       "summary": "Privacy-first multi-agent local AI automation pipeline that researches companies and generates tailored bilingual cover letters from job descriptions.",
-      "description": "Tailoring cover letters for each software engineering application requires repetitive company research, keyword alignment, and bilingual drafting in Dutch and English, while sending personal CV data to external cloud AI tools raises privacy concerns.\n\nEngineered a local three-agent workflow in n8n connected to Ollama (deepseek-r1:14b and llama3) and Open WebUI. The pipeline scrapes and analyzes job postings and company websites, extracts key technical requirements, drafts and iteratively critiques tailored Dutch and English cover letters against my developer profile, and exports ready-to-send formatted documents—running 100% locally on Apple Silicon.",
+      "description": "Tailoring cover letters for each software engineering application requires repetitive company research, keyword alignment, and bilingual drafting in Dutch and English, while sending personal CV data to external cloud AI tools raises privacy concerns.\n\nI built a local three-agent workflow in n8n, connected to Ollama (deepseek-r1:14b and llama3) and Open WebUI. The pipeline scrapes and analyzes job postings and company websites, extracts the key technical requirements, drafts tailored Dutch and English cover letters, critiques them against my developer profile in several rounds, and exports formatted documents that are ready to send. Everything runs 100% locally on Apple Silicon.",
       "whatILearned": [
         "Orchestrating multi-agent LLM workflows and prompt chaining in n8n.",
         "Running and tuning local open-weight models via Ollama and Open WebUI for structured text generation.",
@@ -333,7 +333,7 @@
       "title": "NordicTrails",
       "slug": "nordictrails",
       "summary": "Full-stack hiking trail and wild-camping discovery platform built on a distributed C# .NET microservices architecture and React.",
-      "description": "Outdoor travelers and campervan hikers planning routes in Nordic regions struggle to find reliable, community-verified trail details and off-grid camping spots combined with route planning and booking tools in a single platform.\n\nBuilt and deployed a full-stack web platform pairing a React + TypeScript frontend (with TanStack Query) with a C# .NET microservices backend. I implemented polyglot persistence across Azure SQL (EF Core) and Azure Cosmos DB, media storage in Azure Blob Storage, OAuth2/OIDC security via Duende IdentityServer, Stripe webhook payment handling, and automated CI/CD pipelines via GitHub Actions.",
+      "description": "Outdoor travelers and campervan hikers planning routes in Nordic regions struggle to find reliable, community-verified trail details and off-grid camping spots combined with route planning and booking tools in a single platform.\n\nI built and deployed a full-stack web platform with a React + TypeScript frontend (with TanStack Query) and a C# .NET microservices backend. I implemented polyglot persistence across Azure SQL (EF Core) and Azure Cosmos DB, media storage in Azure Blob Storage, OAuth2/OIDC security with Duende IdentityServer, payments through Stripe webhooks, and automated CI/CD pipelines with GitHub Actions.",
       "whatILearned": [
         "Designing and securing a multi-service C# .NET backend with Duende IdentityServer.",
         "Combining relational (Azure SQL / EF Core) and NoSQL (Azure Cosmos DB) data stores with Azure Blob Storage.",
@@ -369,7 +369,7 @@
       "title": "Live Your Life (LYL)",
       "slug": "live-your-life",
       "summary": "Real-time multiplayer financial literacy game built to teach young adults budgeting, investing, and life-event decision-making.",
-      "description": "Financial education for students is often dry and theoretical, failing to show the immediate cause-and-effect impact of everyday spending, loans, and unexpected life events in an engaging classroom setting.\n\nCo-developed and deployed a browser-based multiplayer educational game in a team project. I worked across the C# .NET backend and React + TypeScript frontend, implementing real-time game room state synchronization over SignalR, relational persistence in PostgreSQL, multi-language support (i18n), and containerized deployment on a Linux virtual machine using Docker.",
+      "description": "Financial education for students is often dry and theoretical, failing to show the immediate cause-and-effect impact of everyday spending, loans, and unexpected life events in an engaging classroom setting.\n\nIn a team project, we built and deployed a browser-based multiplayer educational game. I worked on both the C# .NET backend and the React + TypeScript frontend: I implemented real-time synchronization of the game rooms over SignalR, relational storage in PostgreSQL, multi-language support (i18n), and a containerized deployment with Docker on a Linux virtual machine.",
       "whatILearned": [
         "Synchronizing low-latency multiplayer game sessions in real time with ASP.NET Core SignalR.",
         "Collaborating in an agile student development team using Git branching workflows and shared API contracts.",
@@ -400,34 +400,45 @@
       "title": "Compagnie Cordava Website",
       "slug": "compagnie-cordava",
       "summary": "Performance showcase and interactive rehearsal/event calendar website for contemporary dance company Compagnie Cordava in Ghent.",
-      "description": "Compagnie Cordava needed a dedicated online presence to present its contemporary dance productions, share visual press material, and keep dancers and audiences updated on upcoming performances and rehearsal dates.\n\nDesigned, built, and deployed a responsive web application using React and JavaScript, integrating FullCalendar for dynamic schedule visualization and deploying via Vercel with continuous Git integration.",
+      "description": "Compagnie Cordava needed a dedicated online presence to present its contemporary dance productions, share visual press material, and keep dancers and audiences updated on upcoming performances and rehearsal dates.\n\nI designed, built and deployed a responsive web application in React and JavaScript, with FullCalendar to show the schedule dynamically, hosted on Vercel with automatic deployments from Git.",
       "whatILearned": [
         "Translating a stark, high-contrast artistic visual identity into a clean, responsive web interface.",
         "Integrating and customizing third-party scheduling components (FullCalendar) in React.",
         "Managing end-to-end frontend deployment and custom domain configuration on Vercel."
       ],
       "skillIds": ["react", "javascript", "html", "css", "fullcalendar", "vercel", "git"],
-      "repoUrls": [],
+      "repoUrls": [
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/kellydeclercq/CompagnieCordavaSite"
+        }
+      ],
       "images": [],
       "status": "finished",
       "startDate": "2026-06",
       "endDate": "2026-08",
       "order": 6,
       "featured": false,
-      "published": true
+      "published": true,
+      "liveUrl": "https://compagniecordava-site.vercel.app"
     },
     {
       "title": "WishList MAUI App",
       "slug": "wishlist-maui",
       "summary": "Cross-platform desktop and mobile wishlist manager built with .NET MAUI and clean MVVM architecture.",
-      "description": "Organizing gift ideas and shared wishlists across family members often leads to scattered notes and duplicate purchases without a structured desktop/mobile app.\n\nBuilt a cross-platform .NET MAUI application (ChristmasList_SO_MAUI) applying the Model-View-ViewModel (MVVM) pattern with CommunityToolkit.Mvvm, data binding, observable collections, and local persistence.",
+      "description": "Organizing gift ideas and shared wishlists across family members often leads to scattered notes and duplicate purchases without a structured desktop/mobile app.\n\nI built a cross-platform .NET MAUI app (ChristmasList_SO_MAUI) using the Model-View-ViewModel (MVVM) pattern with CommunityToolkit.Mvvm, data binding, observable collections and local storage.",
       "whatILearned": [
         "Structuring maintainable cross-platform C# applications with strict MVVM separation of concerns.",
         "Leveraging CommunityToolkit.Mvvm source generators ([ObservableProperty], [RelayCommand]) to eliminate boilerplate code.",
         "Designing responsive XAML layouts across desktop and mobile screen sizes."
       ],
       "skillIds": ["csharp", "dotnet-maui", "mvvm", "xaml", "git"],
-      "repoUrls": [],
+      "repoUrls": [
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/kellydeclercq/christmasList_MAUI"
+        }
+      ],
       "images": [],
       "status": "finished",
       "startDate": "2025-12",

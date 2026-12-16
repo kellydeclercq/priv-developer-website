@@ -36,7 +36,7 @@ export default function Navbar() {
             className="font-display text-shadow-glow-sm py-2 text-xl font-bold text-cyan-300"
             aria-label={t.nav.home(profile.name)}
           >
-            Kelly De Clercq
+            {profile.name}
           </Link>
 
           <div className="flex items-center gap-3 sm:gap-7">

@@ -14,6 +14,7 @@ import Home from './pages/Home.tsx'
 import NotFound from './pages/NotFound.tsx'
 import ProjectDetail from './pages/ProjectDetail.tsx'
 import Projects from './pages/Projects.tsx'
+import RootError from './pages/RootError.tsx'
 import RouteError from './pages/RouteError.tsx'
 import Skills from './pages/Skills.tsx'
 
@@ -37,6 +38,8 @@ export const router = createBrowserRouter([
     loader: rootLoader,
     Component: Layout,
     HydrateFallback: () => null,
+    // When the profile itself can't load (e.g. /api/content is down).
+    ErrorBoundary: RootError,
     children: [
       {
         // Pathless route so loader errors render inside the layout (navbar stays visible).

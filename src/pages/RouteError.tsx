@@ -9,5 +9,5 @@ export default function RouteError() {
   if (isRouteErrorResponse(error) && error.status === 404) {
     return <NotFound title={t.errors.projectNotFoundTitle} message={t.errors.projectNotFound} />
   }
-  return <NotFound title={t.errors.errorTitle} message={t.errors.error} />
+  return <NotFound title={t.errors.errorTitle} message={t.errors.error} notFound={false} />
 }

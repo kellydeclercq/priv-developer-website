@@ -9,9 +9,18 @@
   "about": {
     "intro": "Ik ben full-stack- en mobile developer en kwam via de zorg in de softwarewereld terecht. Van 2020 tot 2024 werkte ik als ergotherapeut, in de zorg en de coördinatie.\n\nDaar leerde ik eerst te luisteren, structuur te brengen in rommelige problemen uit de praktijk en de mensen die een oplossing gebruiken centraal te zetten. Die ingesteldheid neem ik nu mee naar mijn code: ik bouw alles, van databaseschema's en beveiligde API's tot web- en mobiele interfaces, CI/CD-pipelines en lokale AI-workflows.",
     "facts": [
-      { "label": "Opleiding", "value": "Graduaat Programmeren · HoGent" },
-      { "label": "Afstuderen", "value": "januari 2027" },
-      { "label": "Stage", "value": "Full-stack developer · Volvo Cars, Gent" }
+      {
+        "label": "Opleiding",
+        "value": "Graduaat Programmeren · HoGent"
+      },
+      {
+        "label": "Afstuderen",
+        "value": "januari 2027"
+      },
+      {
+        "label": "Stage",
+        "value": "Full-stack developer · Volvo Cars, Gent"
+      }
     ],
     "strengths": [
       {
@@ -25,7 +34,10 @@
       {
         "title": "Van A tot Z",
         "text": "Ik wil het geheel begrijpen én bouwen: databaseontwerp, beveiligde API's, responsieve web- en mobiele interfaces, CI/CD-pipelines en lokale AI-automatisering.",
-        "link": { "label": "Bekijk mijn vaardigheden", "to": "/skills" }
+        "link": {
+          "label": "Bekijk mijn vaardigheden",
+          "to": "/skills"
+        }
       }
     ],
     "journey": [
@@ -34,14 +46,20 @@
         "title": "Stagiair full-stack developer · People Experience IT",
         "place": "Volvo Cars, Gent",
         "text": "Afstudeerstage in het IT-team dat HR ondersteunt. Ik bouw interne tools die HR- en productieteams het realtime inzicht geven dat ze vroeger misten, ontwikkel de backend en frontend in C# en Razor Pages, zet CI/CD-pipelines en Kubernetes-omgevingen op en onderhoud ze, en implementeer GitOps-workflows voor geautomatiseerde deployments.",
-        "link": { "label": "Lees meer over het project", "to": "/projects/volvo-punches-dashboard" }
+        "link": {
+          "label": "Lees meer over het project",
+          "to": "/projects/volvo-punches-dashboard"
+        }
       },
       {
         "when": "feb 2025 – jan 2027",
         "title": "Graduaat Programmeren",
         "place": "HoGent",
         "text": "Full-stack web- en mobiele ontwikkeling: C# en .NET, React en React Native, relationele en NoSQL-databases, cloud, identity en DevOps, in individuele projecten en teamprojecten.",
-        "link": { "label": "Bekijk mijn projecten", "to": "/projects" }
+        "link": {
+          "label": "Bekijk mijn projecten",
+          "to": "/projects"
+        }
       },
       {
         "when": "2020 – 2024",
@@ -61,7 +79,10 @@
         "icon": "dance",
         "title": "Hedendaagse dans",
         "text": "Met mijn gezelschap Compagnie Cordava in Gent maak ik choreografieën, dans ik en geef ik les, en ik bouwde ook de website. Sinds 2021 geef ik daarnaast als freelance dansdocent lessen jazz, modern, urban en hiphop aan kinderen en volwassenen.",
-        "link": { "label": "Bekijk het websiteproject", "to": "/projects/compagnie-cordava" }
+        "link": {
+          "label": "Bekijk het websiteproject",
+          "to": "/projects/compagnie-cordava"
+        }
       },
       {
         "icon": "heart",
@@ -79,10 +100,10 @@
     "volvo-punches-dashboard": {
       "title": "Realtime dashboard voor badgeregistraties bij Volvo Cars",
       "summary": "Intern realtime dashboard dat HR en de ploegleiders in de productie bij Volvo Cars live inzicht geeft in badgeregistraties.",
-      "description": "De ploegleiders in de productie en het People Experience-team (HR) van Volvo Cars Gent hadden geen direct, overkoepelend zicht op badgeregistraties. Daardoor verliepen het realtime opvolgen van wie aanwezig is en het controleren van aanwezigheden over de ploegen heen traag.\n\nTijdens mijn afstudeerstage in het People Experience IT-team bouw ik voor hen een beveiligde interne webapplicatie. Als full-stack developer werk ik aan een ASP.NET Core Razor Pages-applicatie die realtime Apache Kafka-events verwerkt, medewerkersgegevens aanvult met data uit interne HR-systemen en de Microsoft Graph API, gebruikers authenticeert met Microsoft Entra ID en op Kubernetes draait, met CI/CD via GitHub Actions, ArgoCD en monitoring in Grafana. Omdat het een intern project is, zijn er geen publieke code of screenshots.",
+      "description": "De ploegleiders in de productie en het People Experience-team (HR) van Volvo Cars Gent hadden geen direct, overkoepelend zicht op badgeregistraties. Daardoor verliepen het realtime opvolgen van wie aanwezig is en het controleren van aanwezigheden over de ploegen heen traag.\n\nTijdens mijn afstudeerstage in het People Experience IT-team bouw ik voor hen een beveiligde interne webapplicatie. Als full-stack developer werk ik aan een ASP.NET Core Razor Pages-applicatie die realtime Apache Kafka-events verwerkt, medewerkersgegevens aanvult met data uit interne HR-systemen en de Microsoft Graph API, gebruikers authenticeert met Microsoft Entra ID en op Kubernetes draait, met CI/CD via GitHub Actions, ArgoCD en monitoring in Grafana. Omdat het een intern project is, zijn de code en de screenshots niet openbaar.",
       "whatILearned": [
         "Event-driven enterprise-integraties ontwerpen met Apache Kafka en C# (.NET).",
-        "Bedrijfsidentiteit en rolgebaseerde toegang implementeren met Microsoft Entra ID en de Microsoft Graph API.",
+        "Aanmelden met bedrijfsaccounts en rolgebaseerde toegang implementeren met Microsoft Entra ID en de Microsoft Graph API.",
         "Productieworkloads deployen en monitoren op Kubernetes met ArgoCD, GitHub Actions en Grafana."
       ]
     },

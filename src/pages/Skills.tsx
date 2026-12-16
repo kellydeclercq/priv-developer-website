@@ -1,4 +1,5 @@
 import { useLoaderData, useLocation } from 'react-router'
+import { usePageTitle } from '../hooks.ts'
 import { useT } from '../i18n/hooks.ts'
 import { Link } from '../i18n/links.tsx'
 import type { skillsLoader } from '../loaders.ts'
@@ -9,6 +10,7 @@ const categories: SkillCategory[] = ['language', 'framework', 'tool', 'soft']
 export default function Skills() {
   const { used, unused } = useLoaderData<typeof skillsLoader>()
   const t = useT()
+  usePageTitle(t.skills.title)
   // The skill a link pointed to (/skills#react). CSS :target doesn't update on in-app
   // navigation, so the highlight is driven by the router's location instead.
   const activeId = decodeURIComponent(useLocation().hash.slice(1))
