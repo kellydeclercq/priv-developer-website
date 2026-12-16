@@ -124,6 +124,11 @@
         "LLM-workflows met meerdere agents en prompt chaining orkestreren in n8n.",
         "Lokale open-weight modellen draaien en afstellen via Ollama en Open WebUI voor gestructureerde tekstgeneratie.",
         "Documentparsing, evaluatielussen en het genereren van bestanden automatiseren, zonder afhankelijk te zijn van externe API's."
+      ],
+      "imageAlts": [
+        "n8n-workflow: een formulier start alles op, bestanden en webpagina’s worden ingelezen en samengevoegd, waarna drie AI-stappen na elkaar draaien op Ollama-modellen",
+        "De eerste AI-stap in n8n, met het cv en de vacature als input en een systeemprompt om de motivatiebrief te schrijven",
+        "Instellingen van het Ollama-model in n8n: qwen2.5:14b met een temperature van 0.3 en een contextlengte van 32.768"
       ]
     },
     "nordictrails": {
@@ -178,6 +183,11 @@
         "Onderhoudbare cross-platform C#-applicaties structureren met een strikte MVVM-scheiding van verantwoordelijkheden.",
         "De source generators van CommunityToolkit.Mvvm ([ObservableProperty], [RelayCommand]) inzetten om boilerplatecode te schrappen.",
         "Responsieve XAML-layouts ontwerpen voor zowel desktop- als mobiele schermen."
+      ],
+      "imageAlts": [
+        "Drie schermen van de app op Android: de kerstlijst met ontvangers en prijzen, het startscherm met de kerstman en het verlanglijstje",
+        "De kerstlijst, het formulier om een cadeau met ontvanger en prijs aan te passen, en de lijst met ontvangers",
+        "Het verlanglijstje en het formulier om een wens met foto, website en beschrijving aan te passen"
       ]
     }
   }

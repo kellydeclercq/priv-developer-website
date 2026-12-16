@@ -321,7 +321,20 @@
         "git"
       ],
       "repoUrls": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/projects/local-ai-job-workflow/cover.webp",
+          "alt": "n8n workflow: a form starts the run, files and web pages are read and merged, and three AI steps run in a row on Ollama models"
+        },
+        {
+          "src": "/projects/local-ai-job-workflow/prompt.webp",
+          "alt": "The first AI step in n8n, with the CV and job posting as input and a system prompt for writing the cover letter"
+        },
+        {
+          "src": "/projects/local-ai-job-workflow/model.webp",
+          "alt": "Ollama model settings in n8n: qwen2.5:14b with a temperature of 0.3 and a context length of 32,768"
+        }
+      ],
       "status": "finished",
       "startDate": "2026-11",
       "endDate": "2026-11",
@@ -489,7 +502,20 @@
           "url": "https://github.com/kellydeclercq/christmasList_MAUI"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/projects/wishlist-maui/cover.webp",
+          "alt": "Three app screens on Android: the Christmas list with receivers and prices, the home screen with Santa, and the wishlist"
+        },
+        {
+          "src": "/projects/wishlist-maui/gift-detail.webp",
+          "alt": "The Christmas list, the form to edit a gift with its receiver and price, and the list of receivers"
+        },
+        {
+          "src": "/projects/wishlist-maui/wishlist.webp",
+          "alt": "The wishlist and the form to edit a wish with its picture, website and description"
+        }
+      ],
       "status": "finished",
       "startDate": "2025-12",
       "endDate": "2026-01",
