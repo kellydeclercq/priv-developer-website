@@ -133,6 +133,14 @@
         "Een backend van meerdere services in C# .NET ontwerpen en beveiligen met Duende IdentityServer.",
         "Relationele (Azure SQL / EF Core) en NoSQL-datastores (Azure Cosmos DB) combineren met Azure Blob Storage.",
         "De asynchrone levenscyclus van betalingen afhandelen met Stripe-webhooks en clouddeployments automatiseren met GitHub Actions."
+      ],
+      "imageAlts": [
+        "Pagina met bewaarde routes: vier routekaarten op een bosachtergrond",
+        "Ontdekpagina met routekaarten en een knop om de livekaart te openen",
+        "Routeoverzicht met zoekveld en filters op afstand en moeilijkheidsgraad",
+        "Routepagina met afstand, moeilijkheidsgraad, geschatte duur, weersvoorspelling en GPX-download",
+        "Pagina van een kampeerplek met type, contactgegevens, beschrijving en locatie",
+        "Accountpagina met profielgegevens en zelf aangemaakte routes en kampeerplekken"
       ]
     },
     "live-your-life": {

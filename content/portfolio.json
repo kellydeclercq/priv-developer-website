@@ -357,7 +357,32 @@
         "git"
       ],
       "repoUrls": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/projects/nordictrails/cover.webp",
+          "alt": "Saved trails page with four trail cards on a forest background"
+        },
+        {
+          "src": "/projects/nordictrails/explore.webp",
+          "alt": "Explore page with trail cards and a button to open the live map"
+        },
+        {
+          "src": "/projects/nordictrails/trails.webp",
+          "alt": "Trail overview with search and filters for distance and difficulty"
+        },
+        {
+          "src": "/projects/nordictrails/trail-detail.webp",
+          "alt": "Trail page with distance, difficulty, estimated time, weather forecast and GPX download"
+        },
+        {
+          "src": "/projects/nordictrails/campspot.webp",
+          "alt": "Camping spot page with type, contact, description and location details"
+        },
+        {
+          "src": "/projects/nordictrails/account.webp",
+          "alt": "Account page with profile details, created trails and camping spots"
+        }
+      ],
       "status": "finished",
       "startDate": "2026-04",
       "endDate": "2026-05",
