@@ -470,13 +470,25 @@
         "Managing end-to-end frontend deployment and custom domain configuration on Vercel."
       ],
       "skillIds": ["react", "javascript", "html", "css", "fullcalendar", "vercel", "git"],
-      "repoUrls": [
+      "repoUrls": [],
+      "images": [
         {
-          "label": "GitHub repo",
-          "url": "https://github.com/kellydeclercq/CompagnieCordavaSite"
+          "src": "/projects/compagnie-cordava/cover.webp",
+          "alt": "Shows page in dark mode, with cards for upcoming performances with their date, location and ticket link"
+        },
+        {
+          "src": "/projects/compagnie-cordava/schedule.webp",
+          "alt": "Schedule page with a monthly calendar showing the weekly training sessions"
+        },
+        {
+          "src": "/projects/compagnie-cordava/home-dark.webp",
+          "alt": "Home page in dark mode, with a welcome text and news about the auditions"
+        },
+        {
+          "src": "/projects/compagnie-cordava/home-light.webp",
+          "alt": "The same home page in light mode"
         }
       ],
-      "images": [],
       "status": "finished",
       "startDate": "2026-06",
       "endDate": "2026-08",

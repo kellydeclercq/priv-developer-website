@@ -173,6 +173,12 @@
         "Een uitgesproken artistieke huisstijl met sterke contrasten vertalen naar een strakke, responsieve webinterface.",
         "Planningscomponenten van derden (FullCalendar) integreren en aanpassen in React.",
         "De volledige frontenddeployment en de configuratie van een eigen domein op Vercel in goede banen leiden."
+      ],
+      "imageAlts": [
+        "Pagina met voorstellingen in donkere modus, met voor elke voorstelling de datum, de locatie en een link naar de tickets",
+        "Roosterpagina met een maandkalender waarop de wekelijkse trainingen staan",
+        "Startpagina in donkere modus, met een welkomsttekst en nieuws over de audities",
+        "Dezelfde startpagina in lichte modus"
       ]
     },
     "wishlist-maui": {
