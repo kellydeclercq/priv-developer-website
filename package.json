@@ -13,7 +13,9 @@
     "format:check": "prettier --check .",
     "emulators": "firebase emulators:start --project demo-portfolio",
     "test:rules": "firebase emulators:exec --only firestore --project demo-portfolio 'node --test \"tests/**/*.test.ts\"'",
-    "deploy:rules": "firebase deploy --only firestore"
+    "deploy:rules": "firebase deploy --only firestore",
+    "upload:dutch": "node --env-file-if-exists=.env.local scripts/upload-dutch.ts",
+    "upload:dutch:emulator": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node scripts/upload-dutch.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

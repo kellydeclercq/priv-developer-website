@@ -9,9 +9,28 @@ import {
   type ProjectInput,
 } from '../firebase/admin.ts'
 import { fetchSkills } from '../firebase/firestore.ts'
-import type { Project, ProjectImage, ProjectStatus, RepoLink, Skill } from '../types'
+import type {
+  Project,
+  ProjectImage,
+  ProjectStatus,
+  ProjectTranslation,
+  RepoLink,
+  Skill,
+} from '../types'
 import { buttonClass, inputClass } from './styles.ts'
 import { ErrorMessage, Field, Panel } from './ui.tsx'
+
+/** A screenshot with its Dutch alt text next to it, so both move together. */
+type FormImage = ProjectImage & { altNl: string }
+
+/** The Dutch texts as the inputs hold them; empty fields fall back to English on the site. */
+type DutchForm = {
+  title: string
+  summary: string
+  problem: string
+  built: string
+  whatILearned: string
+}
 
 /** Form state: everything as the inputs hold it (strings), converted on save. */
 type Form = {
@@ -24,13 +43,47 @@ type Form = {
   skillIds: string[]
   repoUrls: RepoLink[]
   liveUrl: string
-  images: ProjectImage[]
+  images: FormImage[]
   status: ProjectStatus
   startDate: string
   endDate: string
   order: string
   featured: boolean
   published: boolean
+  nl: DutchForm
+}
+
+const emptyDutch: DutchForm = { title: '', summary: '', problem: '', built: '', whatILearned: '' }
+
+/** "Problem\n\nBuilt\n\nmore" → ['Problem', 'Built\n\nmore'] */
+function splitDescription(description: string): [string, string] {
+  const [problem = '', ...rest] = description.split('\n\n')
+  return [problem, rest.join('\n\n')]
+}
+
+function joinDescription(problem: string, built: string): string {
+  return [problem.trim(), built.trim()].filter(Boolean).join('\n\n')
+}
+
+function toLines(text: string): string[] {
+  return text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+}
+
+/** Only the Dutch fields that are filled in; undefined when there are none. */
+function toTranslation(nl: DutchForm, images: FormImage[]): ProjectTranslation | undefined {
+  const translation: ProjectTranslation = {}
+  if (nl.title.trim()) translation.title = nl.title.trim()
+  if (nl.summary.trim()) translation.summary = nl.summary.trim()
+  const description = joinDescription(nl.problem, nl.built)
+  if (description) translation.description = description
+  const whatILearned = toLines(nl.whatILearned)
+  if (whatILearned.length > 0) translation.whatILearned = whatILearned
+  const imageAlts = images.map((image) => image.altNl.trim())
+  if (imageAlts.some(Boolean)) translation.imageAlts = imageAlts
+  return Object.keys(translation).length > 0 ? translation : undefined
 }
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -62,56 +115,62 @@ function emptyForm(order: number): Form {
     order: String(order),
     featured: false,
     published: false,
+    nl: emptyDutch,
   }
 }
 
 // The detail page shows the first paragraph as "The problem" and the rest as "What I built".
 function toForm(p: Project): Form {
-  const [problem = '', ...rest] = p.description.split('\n\n')
+  const [problem, built] = splitDescription(p.description)
+  const [nlProblem, nlBuilt] = splitDescription(p.nl?.description ?? '')
   return {
     title: p.title,
     slug: p.slug,
     summary: p.summary,
     problem,
-    built: rest.join('\n\n'),
+    built,
     whatILearned: p.whatILearned.join('\n'),
     skillIds: p.skillIds,
     repoUrls: p.repoUrls.length > 0 ? p.repoUrls : [{ label: 'GitHub repo', url: '' }],
     liveUrl: p.liveUrl ?? '',
-    images: p.images,
+    images: p.images.map((image, i) => ({ ...image, altNl: p.nl?.imageAlts?.[i] ?? '' })),
     status: p.status,
     startDate: p.startDate,
     endDate: p.endDate ?? '',
     order: String(p.order),
     featured: p.featured,
     published: p.published,
+    nl: {
+      title: p.nl?.title ?? '',
+      summary: p.nl?.summary ?? '',
+      problem: nlProblem,
+      built: nlBuilt,
+      whatILearned: p.nl?.whatILearned?.join('\n') ?? '',
+    },
   }
 }
 
 function toProject(form: Form): ProjectInput {
+  const images = form.images.filter((image) => image.src.trim())
   return {
     title: form.title.trim(),
     slug: form.slug.trim(),
     summary: form.summary.trim(),
-    description: [form.problem.trim(), form.built.trim()].filter(Boolean).join('\n\n'),
-    whatILearned: form.whatILearned
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean),
+    description: joinDescription(form.problem, form.built),
+    whatILearned: toLines(form.whatILearned),
     skillIds: form.skillIds,
     repoUrls: form.repoUrls
       .map((r) => ({ label: r.label.trim() || 'Repository', url: r.url.trim() }))
       .filter((r) => r.url),
     liveUrl: form.liveUrl.trim() || undefined,
-    images: form.images
-      .map((image) => ({ src: image.src.trim(), alt: image.alt.trim() }))
-      .filter((image) => image.src),
+    images: images.map((image) => ({ src: image.src.trim(), alt: image.alt.trim() })),
     status: form.status,
     startDate: form.startDate,
     endDate: form.endDate || undefined,
     order: Number(form.order) || 0,
     featured: form.featured,
     published: form.published,
+    nl: toTranslation(form.nl, images),
   }
 }
 
@@ -183,7 +242,11 @@ export default function ProjectEditor() {
     }
   }
 
-  function updateImage(index: number, changes: Partial<ProjectImage>) {
+  function updateDutch(changes: Partial<DutchForm>) {
+    update({ nl: { ...form!.nl, ...changes } })
+  }
+
+  function updateImage(index: number, changes: Partial<FormImage>) {
     update({ images: form!.images.map((img, i) => (i === index ? { ...img, ...changes } : img)) })
   }
 
@@ -290,6 +353,51 @@ export default function ProjectEditor() {
             className={`${inputClass} min-h-28`}
             value={form.whatILearned}
             onChange={(e) => update({ whatILearned: e.target.value })}
+          />
+        </Field>
+      </Panel>
+
+      <Panel title="Dutch version">
+        <p className="text-sm text-slate-400">
+          Shown at <code className="text-cyan-200">/nl/projects/{form.slug || '…'}</code>. Every
+          field is optional: an empty one shows the English text. Translate the meaning, not word
+          for word.
+        </p>
+        <Field label="Title (Dutch)" hint="Leave empty when the name stays the same.">
+          <input
+            className={inputClass}
+            value={form.nl.title}
+            maxLength={120}
+            onChange={(e) => updateDutch({ title: e.target.value })}
+          />
+        </Field>
+        <Field label="Summary (Dutch)">
+          <input
+            className={inputClass}
+            value={form.nl.summary}
+            maxLength={300}
+            onChange={(e) => updateDutch({ summary: e.target.value })}
+          />
+        </Field>
+        <Field label="The problem (Dutch)">
+          <textarea
+            className={`${inputClass} min-h-28`}
+            value={form.nl.problem}
+            onChange={(e) => updateDutch({ problem: e.target.value })}
+          />
+        </Field>
+        <Field label="What I built (Dutch)">
+          <textarea
+            className={`${inputClass} min-h-28`}
+            value={form.nl.built}
+            onChange={(e) => updateDutch({ built: e.target.value })}
+          />
+        </Field>
+        <Field label="What I learned (Dutch)" hint="One lesson or skill per line.">
+          <textarea
+            className={`${inputClass} min-h-28`}
+            value={form.nl.whatILearned}
+            onChange={(e) => updateDutch({ whatILearned: e.target.value })}
           />
         </Field>
       </Panel>
@@ -409,6 +517,14 @@ export default function ProjectEditor() {
                   onChange={(e) => updateImage(index, { alt: e.target.value })}
                 />
               </Field>
+              <Field label="Alt text (Dutch)" hint="Optional. Empty shows the English alt text.">
+                <input
+                  className={inputClass}
+                  maxLength={200}
+                  value={image.altNl}
+                  onChange={(e) => updateImage(index, { altNl: e.target.value })}
+                />
+              </Field>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -444,7 +560,7 @@ export default function ProjectEditor() {
           <button
             type="button"
             className={`${buttonClass()} self-start`}
-            onClick={() => update({ images: [...form.images, { src: '', alt: '' }] })}
+            onClick={() => update({ images: [...form.images, { src: '', alt: '', altNl: '' }] })}
           >
             + Add screenshot
           </button>

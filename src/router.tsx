@@ -17,6 +17,19 @@ import Projects from './pages/Projects.tsx'
 import RouteError from './pages/RouteError.tsx'
 import Skills from './pages/Skills.tsx'
 
+/** The public pages. Mounted twice: at the root (English) and under /nl (Dutch). */
+function pages() {
+  return [
+    { index: true, loader: homeLoader, Component: Home },
+    { path: 'projects', loader: projectsLoader, Component: Projects },
+    { path: 'projects/:slug', loader: projectDetailLoader, Component: ProjectDetail },
+    { path: 'skills', loader: skillsLoader, Component: Skills },
+    { path: 'about', loader: aboutLoader, Component: About },
+    { path: 'contact', Component: Contact },
+    { path: '*', Component: NotFound },
+  ]
+}
+
 export const router = createBrowserRouter([
   {
     id: 'root',
@@ -28,15 +41,7 @@ export const router = createBrowserRouter([
       {
         // Pathless route so loader errors render inside the layout (navbar stays visible).
         ErrorBoundary: RouteError,
-        children: [
-          { index: true, loader: homeLoader, Component: Home },
-          { path: 'projects', loader: projectsLoader, Component: Projects },
-          { path: 'projects/:slug', loader: projectDetailLoader, Component: ProjectDetail },
-          { path: 'skills', loader: skillsLoader, Component: Skills },
-          { path: 'about', loader: aboutLoader, Component: About },
-          { path: 'contact', Component: Contact },
-          { path: '*', Component: NotFound },
-        ],
+        children: [...pages(), { path: 'nl', children: pages() }],
       },
     ],
   },

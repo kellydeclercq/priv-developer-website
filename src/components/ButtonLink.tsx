@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link } from '../i18n/links.tsx'
 
 const variants = {
   primary: 'bg-cyan-400 text-space-950 shadow-glow-cyan hover:bg-cyan-300',

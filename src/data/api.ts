@@ -1,5 +1,7 @@
 import { isFirebaseConfigured } from '../env.ts'
+import type { Locale } from '../i18n/locale.ts'
 import type { About, Content, Profile, Project, Skill } from '../types'
+import { localizeProject } from './localize.ts'
 import * as mock from './mock.ts'
 
 // The only place the pages get data from: the site's own /api/content endpoint (which reads
@@ -27,6 +29,7 @@ async function fetchContent(): Promise<Content> {
     return {
       profile: mock.profile,
       about: mock.about,
+      aboutNl: mock.aboutNl,
       skills: mock.skills,
       projects: mock.projects,
     }
@@ -47,23 +50,25 @@ function loadContent(): Promise<Content> {
   return content
 }
 
+/** The profile with its Dutch texts still in `nl`: `useProfile()` picks the language. */
 export async function getProfile(): Promise<Profile> {
   return (await loadContent()).profile
 }
 
-/** The About page content; undefined until profile/about exists in Firestore. */
-export async function getAbout(): Promise<About | undefined> {
-  return (await loadContent()).about
+/** The About page in the given language (English when there's no Dutch version yet). */
+export async function getAbout(locale: Locale): Promise<About | undefined> {
+  const { about, aboutNl } = await loadContent()
+  return locale === 'nl' ? (aboutNl ?? about) : about
 }
 
 export async function getSkills(): Promise<Skill[]> {
   return (await loadContent()).skills
 }
 
-export async function getProjects(): Promise<Project[]> {
-  return (await loadContent()).projects.filter((p) => p.published).sort((a, b) => a.order - b.order)
-}
-
-export async function getProjectBySlug(slug: string): Promise<Project | undefined> {
-  return (await getProjects()).find((p) => p.slug === slug)
+/** Published projects in display order, with their texts in the given language. */
+export async function getProjects(locale: Locale): Promise<Project[]> {
+  return (await loadContent()).projects
+    .filter((p) => p.published)
+    .sort((a, b) => a.order - b.order)
+    .map((p) => localizeProject(p, locale))
 }

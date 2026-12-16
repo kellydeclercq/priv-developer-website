@@ -143,6 +143,41 @@ describe('admins', () => {
     await deleteDoc(doc(admin, 'projects/with-images'))
   })
 
+  test('can save a project with Dutch texts', async () => {
+    const nl = {
+      title: 'Nieuw project',
+      summary: 'Samenvatting',
+      description: 'Probleem\n\nGebouwd',
+      whatILearned: ['Een les'],
+      imageAlts: ['Overzicht van het dashboard'],
+    }
+    await setDoc(doc(admin, 'projects/with-dutch'), { ...validProject, nl })
+    await setDoc(doc(admin, 'projects/with-dutch'), {
+      ...validProject,
+      nl: { summary: 'Enkel dit' },
+    })
+    await deleteDoc(doc(admin, 'projects/with-dutch'))
+  })
+
+  test('can save the Dutch About page', async () => {
+    await setDoc(doc(admin, 'profile/about-nl'), { intro: 'Hallo' })
+    await assert.rejects(setDoc(doc(visitor, 'profile/about-nl'), { intro: 'Hacked' }), denied)
+    assert.equal((await getDoc(doc(visitor, 'profile/about-nl'))).data()?.intro, 'Hallo')
+  })
+
+  test('cannot save invalid Dutch texts', async () => {
+    const bad = [
+      { ...validProject, nl: 'Nederlands' },
+      { ...validProject, nl: { slug: 'andere-slug' } },
+      { ...validProject, nl: { title: 'x'.repeat(121) } },
+      { ...validProject, nl: { whatILearned: 'geen lijst' } },
+      { ...validProject, nl: { imageAlts: Array(11).fill('alt') } },
+    ]
+    for (const project of bad) {
+      await assert.rejects(setDoc(doc(admin, 'projects/bad'), project), denied)
+    }
+  })
+
   test('cannot save an invalid project', async () => {
     const bad = [
       { ...validProject, title: '' },

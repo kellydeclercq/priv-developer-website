@@ -1,34 +1,30 @@
-import { Link, useLoaderData, useLocation } from 'react-router'
+import { useLoaderData, useLocation } from 'react-router'
+import { useT } from '../i18n/hooks.ts'
+import { Link } from '../i18n/links.tsx'
 import type { skillsLoader } from '../loaders.ts'
 import type { SkillCategory } from '../types'
 
-const categories: { id: SkillCategory; title: string }[] = [
-  { id: 'language', title: 'Languages' },
-  { id: 'framework', title: 'Frameworks & libraries' },
-  { id: 'tool', title: 'Tools & platforms' },
-  { id: 'soft', title: 'Soft skills' },
-]
+const categories: SkillCategory[] = ['language', 'framework', 'tool', 'soft']
 
 export default function Skills() {
   const { used, unused } = useLoaderData<typeof skillsLoader>()
+  const t = useT()
   // The skill a link pointed to (/skills#react). CSS :target doesn't update on in-app
   // navigation, so the highlight is driven by the router's location instead.
   const activeId = decodeURIComponent(useLocation().hash.slice(1))
 
   return (
     <section className="py-10 sm:py-16">
-      <h1 className="text-shadow-glow text-4xl font-bold sm:text-5xl">Skills</h1>
-      <p className="mt-4 max-w-2xl text-lg text-slate-400">
-        Every skill links to the projects where I used it.
-      </p>
+      <h1 className="text-shadow-glow text-4xl font-bold sm:text-5xl">{t.skills.title}</h1>
+      <p className="mt-4 max-w-2xl text-lg text-slate-400">{t.skills.intro}</p>
 
-      {categories.map(({ id, title }) => {
+      {categories.map((id) => {
         const items = used.filter((entry) => entry.skill.category === id)
         if (items.length === 0) return null
         return (
           <section key={id} aria-labelledby={`category-${id}`} className="mt-10 sm:mt-14">
             <h2 id={`category-${id}`} className="mb-6 text-2xl font-bold">
-              {title}
+              {t.skills.categories[id]}
             </h2>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
               {items.map(({ skill, projects }) => (
@@ -42,9 +38,7 @@ export default function Skills() {
                   }`}
                 >
                   <h3 className="text-lg font-semibold">{skill.name}</h3>
-                  <p className="mt-1 text-sm text-slate-400">
-                    Used in {projects.length} {projects.length === 1 ? 'project' : 'projects'}
-                  </p>
+                  <p className="mt-1 text-sm text-slate-400">{t.skills.usedIn(projects.length)}</p>
                   <ul className="mt-3 flex flex-col gap-1.5 text-[15px]">
                     {projects.map((project) => (
                       <li key={project.id}>
@@ -67,7 +61,7 @@ export default function Skills() {
       {unused.length > 0 && (
         <section aria-labelledby="also-familiar" className="mt-10 sm:mt-14">
           <h2 id="also-familiar" className="mb-4 text-2xl font-bold">
-            Also familiar with
+            {t.skills.alsoFamiliar}
           </h2>
           <ul className="flex flex-wrap gap-2">
             {unused.map((skill) => (

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import ButtonLink from '../components/ButtonLink.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
 import { useProfile } from '../hooks.ts'
+import { useT } from '../i18n/hooks.ts'
 
 const card = 'border-line bg-space-900/80 rounded-2xl border p-6'
 
@@ -43,6 +44,7 @@ type CopyState = 'idle' | 'copied' | 'failed'
 /** Copies the email address; many work laptops have no mail app behind mailto: links. */
 function CopyEmailButton({ email }: { email: string }) {
   const [state, setState] = useState<CopyState>('idle')
+  const t = useT()
 
   useEffect(() => {
     if (state === 'idle') return
@@ -66,15 +68,13 @@ function CopyEmailButton({ email }: { email: string }) {
         onClick={copy}
         className="inline-flex items-center gap-2 rounded-full border border-cyan-400 px-6 py-3 font-semibold text-cyan-300 transition-colors hover:bg-cyan-400/10"
       >
-        {state === 'copied' ? '✓ Copied' : 'Copy email'}
+        {state === 'copied' ? t.contact.copied : t.contact.copyEmail}
       </button>
       <span role="status" className="sr-only">
-        {state === 'copied' ? 'Email address copied' : ''}
+        {state === 'copied' ? t.contact.copiedStatus : ''}
       </span>
       {state === 'failed' && (
-        <p className="w-full text-sm text-slate-400">
-          Copying didn't work here: select the address above instead.
-        </p>
+        <p className="w-full text-sm text-slate-400">{t.contact.copyFailed}</p>
       )}
     </>
   )
@@ -91,6 +91,7 @@ function LinkCard({
   title: string
   text: string
 }) {
+  const t = useT()
   return (
     <a
       href={href}
@@ -102,7 +103,7 @@ function LinkCard({
       <span className="min-w-0">
         <span className="font-display block text-lg font-semibold text-slate-50 group-hover:text-cyan-200">
           {title} <span aria-hidden="true">↗</span>
-          <span className="sr-only">(opens in a new tab)</span>
+          <span className="sr-only">{t.common.opensInNewTab}</span>
         </span>
         <span className="block text-sm text-slate-400">{text}</span>
       </span>
@@ -117,19 +118,17 @@ function displayUrl(url: string) {
 
 export default function Contact() {
   const profile = useProfile()
+  const t = useT()
 
   return (
     <div className="pt-10 pb-16 sm:pt-16">
       <section className="flex max-w-3xl flex-col gap-5">
-        <h1 className="text-shadow-glow text-4xl font-bold sm:text-5xl">Get in touch</h1>
-        {profile.openToWork && <StatusBadge pulse>Open to work</StatusBadge>}
+        <h1 className="text-shadow-glow text-4xl font-bold sm:text-5xl">{t.contact.title}</h1>
+        {profile.openToWork && <StatusBadge pulse>{t.common.openToWork}</StatusBadge>}
         {profile.lookingFor && (
           <p className="text-lg leading-relaxed text-slate-300">{profile.lookingFor}</p>
         )}
-        <p className="leading-relaxed text-slate-400">
-          Have a role, a project or a question? Email is the quickest way to reach me; you can also
-          find me on LinkedIn.
-        </p>
+        <p className="leading-relaxed text-slate-400">{t.contact.intro}</p>
       </section>
 
       <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-[3fr_2fr]">
@@ -140,7 +139,7 @@ export default function Contact() {
           <div className="flex items-center gap-4">
             <Icon tone="fuchsia">{mailIcon}</Icon>
             <h2 id="email-heading" className="text-xl font-semibold">
-              Email
+              {t.common.email}
             </h2>
           </div>
           <a
@@ -155,13 +154,13 @@ export default function Contact() {
               href={`mailto:${profile.email}`}
               className="text-space-950 shadow-glow-cyan inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-semibold transition-colors hover:bg-cyan-300"
             >
-              Write an email
+              {t.contact.writeEmail}
             </a>
             <CopyEmailButton email={profile.email} />
           </div>
           <p className="border-line border-t pt-5 text-sm leading-relaxed text-slate-400">
-            <span className="font-semibold text-slate-300">Recruiter?</span> Mention the role, the
-            team and where it is based, so I can give you a useful answer straight away.
+            <span className="font-semibold text-slate-300">{t.contact.recruiter}</span>{' '}
+            {t.contact.recruiterTip}
           </p>
         </section>
 
@@ -171,7 +170,7 @@ export default function Contact() {
               href={profile.linkedinUrl}
               icon={briefcaseIcon}
               title="LinkedIn"
-              text="Experience, education and recommendations"
+              text={t.contact.linkedinText}
             />
           )}
           <LinkCard
@@ -183,13 +182,13 @@ export default function Contact() {
           <div className={`${card} flex items-center gap-4`}>
             <Icon>{pinIcon}</Icon>
             <div className="min-w-0">
-              <p className="font-display text-lg font-semibold text-slate-50">Based in</p>
+              <p className="font-display text-lg font-semibold text-slate-50">{t.common.basedIn}</p>
               <p className="text-sm text-slate-400">{profile.location}</p>
             </div>
           </div>
           {profile.cvPdfUrl && (
             <ButtonLink href={profile.cvPdfUrl} variant="secondary" className="self-start">
-              Download CV
+              {t.common.downloadCv}
             </ButtonLink>
           )}
         </div>

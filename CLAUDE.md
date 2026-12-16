@@ -16,7 +16,10 @@ every push to `main`. Package manager: **yarn** (never npm).
 - Public pages never talk to Firestore: they fetch `/api/content` (`api/content.ts`, a Vercel
   function), because school and company networks block Google's database domain. Keep it that way.
 - Firestore: `profile/main` (profile, `lookingFor`, location), `profile/about` (About page),
-  `skills`, `projects` (public only when `published == true`). Types: `src/types/index.ts`.
+  `profile/about-nl` (Dutch About page), `skills`, `projects` (public only when
+  `published == true`). Types: `src/types/index.ts`.
+- Dutch source texts are in `content/portfolio.nl.json`; `yarn upload:dutch` writes them to
+  Firestore (only the Dutch parts).
 - The admin (`/admin`, lazy-loaded) edits projects and the About page. The profile is edited in the
   Firebase console; no admin page for it is wanted.
 - Without Firebase env vars the site uses `src/data/mock.ts`; keep it in sync with the real shape.
@@ -30,7 +33,12 @@ phone width (~390 px): no horizontal overflow, tap targets big enough (`pointer-
 
 ## Preferences
 
-- **English only** on the website. No Dutch words, also not in brackets.
+- **Two languages:** English at `/…`, Dutch at `/nl/…`. Keep them separate: no Dutch words on
+  English pages and no English UI text on Dutch pages (tech terms are fine). Dutch is written for
+  Flemish readers, idiomatic, never word for word. UI text: `src/i18n/messages.ts` (both
+  languages, same keys). Content: `nl` fields on `profile/main` and projects, plus
+  `profile/about-nl`; missing Dutch falls back to English. Use `Link`/`NavLink` from
+  `src/i18n/links.tsx` on public pages so links stay in the visitor's language.
 - Design: dark neon space vibe (space-950 background, cyan and fuchsia glows, starfield). Reuse the
   existing components (`ButtonLink`, `ExternalLink`, `SkillChip`, `ContactCta`, admin `ui.tsx`).
 - Mobile-friendly first; accessible markup (semantic HTML, alt text, focus states).

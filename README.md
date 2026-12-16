@@ -72,6 +72,25 @@ Without Firebase config in `.env.local` the site uses the sample data in `src/da
 shape. The `admins` collection can't be changed from the browser: add admins in the Firebase console
 (document id = the user's UID). The Firebase console bypasses the rules.
 
+## Languages
+
+The site is in English (`/projects`) and Dutch (`/nl/projects`); the EN | NL switch in the navbar
+opens the same page in the other language.
+
+- **Interface text** (buttons, headings): `src/i18n/messages.ts`. TypeScript makes sure every
+  English text has a Dutch one.
+- **Content**: the Dutch texts sit next to the English ones in Firestore. Anything without a
+  Dutch version shows the English text.
+  - Projects: field `nl` (title, summary, description, whatILearned, imageAlts). Edit in
+    `/admin` → project → "Dutch version".
+  - About page: document `profile/about-nl`. Edit in `/admin/about` → Dutch.
+  - Profile: field `nl` in `profile/main` (title, tagline, bio, location, lookingFor). Edit it in
+    the Firebase console.
+- **First upload**: `content/portfolio.nl.json` holds the Dutch translations.
+  `yarn upload:dutch --dry-run` shows what would be written; `yarn upload:dutch` writes only the
+  Dutch parts (needs `GOOGLE_APPLICATION_CREDENTIALS` in `.env.local`, like the old seed script).
+  `yarn upload:dutch:emulator` does the same against the local emulator.
+
 ## Admin
 
 Go to `/admin` and sign in with Google. There you can create, edit, publish/unpublish and delete

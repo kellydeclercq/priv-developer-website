@@ -1,6 +1,8 @@
+import dutch from '../../content/portfolio.nl.json'
 import type { About, Profile, Project, Skill } from '../types/index.ts'
 
 // Sample content used until Firestore is connected. Replace the [placeholders] with your own.
+// The Dutch texts come from content/portfolio.nl.json, the same file `yarn upload:dutch` uses.
 
 export const profile: Profile = {
   name: 'Kelly De Clercq',
@@ -14,6 +16,7 @@ export const profile: Profile = {
   openToWork: true,
   lookingFor:
     "I'm open to junior and medior full-stack, .NET and React roles in Belgium: on-site, hybrid or remote.",
+  nl: dutch.profile,
 }
 
 export const about: About = {
@@ -88,6 +91,8 @@ export const about: About = {
   ],
 }
 
+export const aboutNl = dutch.about as About
+
 export const skills: Skill[] = [
   { highlight: true, id: 'react', name: 'React', category: 'framework' },
   { highlight: true, id: 'typescript', name: 'TypeScript', category: 'language' },
@@ -121,6 +126,10 @@ export const projects: Project[] = [
     startDate: '2025-02',
     endDate: '2025-06',
     published: true,
+    nl: {
+      title: '[Project een]',
+      summary: '[Eén zin: wat het doet en voor wie.]',
+    },
   },
   {
     id: 'p2',

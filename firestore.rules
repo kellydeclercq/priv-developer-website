@@ -43,6 +43,21 @@ service cloud.firestore {
         && (images.size() < 10 || isValidImage(images[9]));
     }
 
+    function optionalList(data, field, maxSize) {
+      return !(field in data) || (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    // The Dutch texts of a project (field `nl`); every part is optional.
+    function isValidTranslation(nl) {
+      return nl is map
+        && nl.keys().hasOnly(['title', 'summary', 'description', 'whatILearned', 'imageAlts'])
+        && (!('title' in nl) || (nl.title is string && nl.title.size() <= 120))
+        && (!('summary' in nl) || (nl.summary is string && nl.summary.size() <= 300))
+        && (!('description' in nl) || (nl.description is string && nl.description.size() <= 10000))
+        && optionalList(nl, 'whatILearned', 20)
+        && optionalList(nl, 'imageAlts', 10);
+    }
+
     // Shape of a project document; protects the site from half-filled or broken saves.
     function isValidProject(data) {
       return data.keys().hasAll(['title', 'slug', 'summary', 'description', 'whatILearned',
@@ -62,7 +77,8 @@ service cloud.firestore {
         && data.order is number
         && isMonth(data.startDate)
         && (!('endDate' in data) || isMonth(data.endDate))
-        && optionalString(data, 'liveUrl');
+        && optionalString(data, 'liveUrl')
+        && (!('nl' in data) || isValidTranslation(data.nl));
     }
 
     match /admins/{uid} {

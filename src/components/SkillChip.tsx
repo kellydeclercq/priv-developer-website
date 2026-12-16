@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '../i18n/links.tsx'
 import type { Skill } from '../types'
 
 const tones = {

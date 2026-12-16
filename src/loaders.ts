@@ -1,8 +1,13 @@
 import { data, type LoaderFunctionArgs } from 'react-router'
 import { getAbout, getProfile, getProjects, getSkills } from './data/api.ts'
+import { localeFromRequest } from './i18n/locale.ts'
 import type { Project, Skill } from './types'
 
+// Each page loader reads the language from the URL (/nl/… is Dutch) and returns its texts in it.
+
 export async function rootLoader() {
+  // Not localized here: the root loader doesn't re-run when only the language changes,
+  // so useProfile() picks the language instead.
   return { profile: await getProfile() }
 }
 
@@ -13,8 +18,11 @@ function countSkillUsage(projects: Project[]): Map<string, number> {
   return usage
 }
 
-export async function homeLoader() {
-  const [projects, skills] = await Promise.all([getProjects(), getSkills()])
+export async function homeLoader({ request }: LoaderFunctionArgs) {
+  const [projects, skills] = await Promise.all([
+    getProjects(localeFromRequest(request)),
+    getSkills(),
+  ])
   const usage = countSkillUsage(projects)
 
   // The orbit shows the skills marked `highlight`; without any, the most-used skills.
@@ -34,8 +42,11 @@ export async function homeLoader() {
   }
 }
 
-export async function skillsLoader() {
-  const [projects, skills] = await Promise.all([getProjects(), getSkills()])
+export async function skillsLoader({ request }: LoaderFunctionArgs) {
+  const [projects, skills] = await Promise.all([
+    getProjects(localeFromRequest(request)),
+    getSkills(),
+  ])
   const usage = countSkillUsage(projects)
   const byName = (a: Skill, b: Skill) => a.name.localeCompare(b.name)
   return {
@@ -48,17 +59,23 @@ export async function skillsLoader() {
   }
 }
 
-export async function aboutLoader() {
-  return { about: await getAbout() }
+export async function aboutLoader({ request }: LoaderFunctionArgs) {
+  return { about: await getAbout(localeFromRequest(request)) }
 }
 
-export async function projectsLoader() {
-  const [projects, skills] = await Promise.all([getProjects(), getSkills()])
+export async function projectsLoader({ request }: LoaderFunctionArgs) {
+  const [projects, skills] = await Promise.all([
+    getProjects(localeFromRequest(request)),
+    getSkills(),
+  ])
   return { projects, skills }
 }
 
-export async function projectDetailLoader({ params }: LoaderFunctionArgs) {
-  const [projects, skills] = await Promise.all([getProjects(), getSkills()])
+export async function projectDetailLoader({ params, request }: LoaderFunctionArgs) {
+  const [projects, skills] = await Promise.all([
+    getProjects(localeFromRequest(request)),
+    getSkills(),
+  ])
   const index = projects.findIndex((p) => p.slug === params.slug)
   if (index === -1) throw data('Project not found', { status: 404 })
   return {

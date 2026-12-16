@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
-import { Link, useLoaderData } from 'react-router'
+import { useLoaderData } from 'react-router'
 import ButtonLink from '../components/ButtonLink.tsx'
 import ContactCta from '../components/ContactCta.tsx'
 import ExternalLink from '../components/ExternalLink.tsx'
 import PagePlaceholder from '../components/PagePlaceholder.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
 import { useProfile } from '../hooks.ts'
+import { useT } from '../i18n/hooks.ts'
+import { Link } from '../i18n/links.tsx'
 import type { aboutLoader } from '../loaders.ts'
 import type { AboutCard, AboutIcon, AboutLink } from '../types'
 
@@ -65,13 +67,10 @@ function CardBody({ item }: { item: AboutCard }) {
 export default function About() {
   const profile = useProfile()
   const { about } = useLoaderData<typeof aboutLoader>()
+  const t = useT()
 
   if (!about) {
-    return (
-      <PagePlaceholder title="About">
-        Nothing here yet: fill in the About page in the admin.
-      </PagePlaceholder>
-    )
+    return <PagePlaceholder title={t.about.placeholderTitle}>{t.about.placeholder}</PagePlaceholder>
   }
 
   const paragraphs = about.intro
@@ -83,9 +82,9 @@ export default function About() {
     <>
       <section className="flex flex-wrap items-start gap-10 pt-10 pb-12 sm:pt-16 sm:pb-16">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
-          <h1 className="text-shadow-glow text-4xl font-bold sm:text-5xl">About me</h1>
+          <h1 className="text-shadow-glow text-4xl font-bold sm:text-5xl">{t.about.title}</h1>
           <p className="font-display text-xl text-fuchsia-300">
-            Hi, I'm {profile.name.split(' ')[0]}.
+            {t.about.greeting(profile.name.split(' ')[0])}
           </p>
           {paragraphs.map((paragraph) => (
             <p key={paragraph} className="max-w-2xl text-lg leading-relaxed text-slate-300">
@@ -93,14 +92,19 @@ export default function About() {
             </p>
           ))}
           <div className="mt-2 flex flex-wrap gap-3.5">
-            {profile.cvPdfUrl && <ButtonLink href={profile.cvPdfUrl}>Download CV</ButtonLink>}
+            {profile.cvPdfUrl && (
+              <ButtonLink href={profile.cvPdfUrl}>{t.common.downloadCv}</ButtonLink>
+            )}
             <ButtonLink to="/contact" variant={profile.cvPdfUrl ? 'secondary' : 'primary'}>
-              Get in touch
+              {t.common.getInTouch}
             </ButtonLink>
           </div>
         </div>
 
-        <aside className={`${card} flex flex-[1_1_300px] flex-col gap-5`} aria-label="Quick facts">
+        <aside
+          className={`${card} flex flex-[1_1_300px] flex-col gap-5`}
+          aria-label={t.about.quickFacts}
+        >
           <div className="flex items-center gap-4">
             {profile.avatarUrl ? (
               <img
@@ -119,9 +123,9 @@ export default function About() {
               <p className="text-cyan-200">{profile.title}</p>
             </div>
           </div>
-          {profile.openToWork && <StatusBadge pulse>Open to work</StatusBadge>}
+          {profile.openToWork && <StatusBadge pulse>{t.common.openToWork}</StatusBadge>}
           <dl className="flex flex-col gap-3 text-[15px]">
-            {[{ label: 'Based in', value: profile.location }, ...about.facts].map((fact) => (
+            {[{ label: t.common.basedIn, value: profile.location }, ...about.facts].map((fact) => (
               <div key={fact.label}>
                 <dt className="text-xs font-semibold tracking-[0.12em] text-fuchsia-400 uppercase">
                   {fact.label}
@@ -136,7 +140,7 @@ export default function About() {
               <ExternalLink href={profile.linkedinUrl}>LinkedIn</ExternalLink>
             )}
             <a href={`mailto:${profile.email}`} className={linkClass}>
-              Email
+              {t.common.email}
             </a>
           </div>
         </aside>
@@ -145,7 +149,7 @@ export default function About() {
       {about.strengths.length > 0 && (
         <section aria-labelledby="what-i-bring" className="py-10">
           <h2 id="what-i-bring" className={sectionHeading}>
-            What I bring
+            {t.about.whatIBring}
           </h2>
           <ul className="grid gap-5 md:grid-cols-3">
             {about.strengths.map((item) => (
@@ -160,7 +164,7 @@ export default function About() {
       {about.journey.length > 0 && (
         <section aria-labelledby="my-journey" className="py-10">
           <h2 id="my-journey" className={sectionHeading}>
-            My journey
+            {t.about.journey}
           </h2>
           <ol className="relative flex flex-col gap-8 pl-8 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-px before:bg-linear-to-b before:from-cyan-400/70 before:via-fuchsia-400/50 before:to-transparent">
             {about.journey.map((step, i) => (
@@ -191,7 +195,7 @@ export default function About() {
       {about.beyondCode.length > 0 && (
         <section aria-labelledby="beyond-code" className="py-10">
           <h2 id="beyond-code" className={sectionHeading}>
-            Beyond code
+            {t.about.beyondCode}
           </h2>
           <ul className="grid gap-5 md:grid-cols-3">
             {about.beyondCode.map((item) => (

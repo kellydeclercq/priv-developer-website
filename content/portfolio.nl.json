@@ -1,0 +1,147 @@
+{
+  "profile": {
+    "title": "Full-stack developer",
+    "tagline": "Ik bouw schaalbare front- en backendapplicaties met moderne technologieën.",
+    "bio": "Ik ben een gepassioneerde full-stack developer met ervaring in het bouwen van responsieve, efficiënte webapplicaties, maar ik duik net zo graag in backendsystemen om ze tot op de bodem uit te pluizen en zelf te bouwen. Ik hou ervan complexe problemen op te lossen en volg de nieuwste trends in de sector op de voet.",
+    "location": "Sint-Laureins, België",
+    "lookingFor": "Ik sta open voor junior en medior functies als full-stack-, .NET- of React-developer in België: op kantoor, hybride of remote."
+  },
+  "about": {
+    "intro": "Ik ben full-stack- en mobile developer en kwam via de zorg in de softwarewereld terecht. Van 2020 tot 2024 werkte ik als ergotherapeut, in de zorg en de coördinatie.\n\nDaar leerde ik eerst te luisteren, structuur te brengen in rommelige problemen uit de praktijk en de mensen die een oplossing gebruiken centraal te zetten. Die ingesteldheid neem ik nu mee naar mijn code: ik bouw alles, van databaseschema's en beveiligde API's tot web- en mobiele interfaces, CI/CD-pipelines en lokale AI-workflows.",
+    "facts": [
+      { "label": "Opleiding", "value": "Graduaat Programmeren · HoGent" },
+      { "label": "Afstuderen", "value": "januari 2027" },
+      { "label": "Stage", "value": "Full-stack developer · Volvo Cars, Gent" }
+    ],
+    "strengths": [
+      {
+        "title": "Van zorg naar code",
+        "text": "Vier jaar als ergotherapeut (2020–2024) leerden me mensgericht denken, helder communiceren met stakeholders en problemen gestructureerd aanpakken. Dat breng ik mee naar technische teams."
+      },
+      {
+        "title": "Thuis in grote organisaties",
+        "text": "Tijdens mijn stage bij Volvo Cars draai ik volwaardig mee in een DevOps-team: ik bouw interne HR-tools in C# en Razor Pages, beheer CI/CD-pipelines en Kubernetes-omgevingen en automatiseer deployments met GitOps."
+      },
+      {
+        "title": "Van A tot Z",
+        "text": "Ik wil het geheel begrijpen én bouwen: databaseontwerp, beveiligde API's, responsieve web- en mobiele interfaces, CI/CD-pipelines en lokale AI-automatisering.",
+        "link": { "label": "Bekijk mijn vaardigheden", "to": "/skills" }
+      }
+    ],
+    "journey": [
+      {
+        "when": "sep 2026 – heden",
+        "title": "Stagiair full-stack developer · People Experience IT",
+        "place": "Volvo Cars, Gent",
+        "text": "Afstudeerstage in het IT-team dat HR ondersteunt. Ik bouw interne tools die HR- en productieteams het realtime inzicht geven dat ze vroeger misten, ontwikkel de backend en frontend in C# en Razor Pages, zet CI/CD-pipelines en Kubernetes-omgevingen op en onderhoud ze, en implementeer GitOps-workflows voor geautomatiseerde deployments.",
+        "link": { "label": "Lees meer over het project", "to": "/projects/volvo-punches-dashboard" }
+      },
+      {
+        "when": "feb 2025 – jan 2027",
+        "title": "Graduaat Programmeren",
+        "place": "HoGent",
+        "text": "Full-stack web- en mobiele ontwikkeling: C# en .NET, React en React Native, relationele en NoSQL-databases, cloud, identity en DevOps, in individuele projecten en teamprojecten.",
+        "link": { "label": "Bekijk mijn projecten", "to": "/projects" }
+      },
+      {
+        "when": "2020 – 2024",
+        "title": "Ergotherapeut",
+        "place": "IMENS · regio Gent",
+        "text": "Zorg en coördinatie, deeltijds: nauw samenwerken met cliënten en multidisciplinaire zorgteams, helder communiceren, plannen en praktische problemen oplossen, met de persoon altijd centraal."
+      },
+      {
+        "when": "2017 – 2020",
+        "title": "Bachelor in de ergotherapie",
+        "place": "HoGent",
+        "text": "Afgestudeerd met onderscheiding."
+      }
+    ],
+    "beyondCode": [
+      {
+        "icon": "dance",
+        "title": "Hedendaagse dans",
+        "text": "Met mijn gezelschap Compagnie Cordava in Gent maak ik choreografieën, dans ik en geef ik les, en ik bouwde ook de website. Sinds 2021 geef ik daarnaast als freelance dansdocent lessen jazz, modern, urban en hiphop aan kinderen en volwassenen.",
+        "link": { "label": "Bekijk het websiteproject", "to": "/projects/compagnie-cordava" }
+      },
+      {
+        "icon": "heart",
+        "title": "Off-grid op pad met de camper",
+        "text": "Ik reis off-grid rond in een camper die ik zelf heb omgebouwd, samen met mijn twee honden."
+      },
+      {
+        "icon": "mountain",
+        "title": "Wandelen en snowboarden",
+        "text": "Zodra ik de kans krijg, trek ik de bergen in: wandelen in de zomer, snowboarden in de winter."
+      }
+    ]
+  },
+  "projects": {
+    "volvo-punches-dashboard": {
+      "title": "Realtime dashboard voor badgeregistraties bij Volvo Cars",
+      "summary": "Intern realtime dashboard dat HR en de ploegleiders in de productie bij Volvo Cars live inzicht geeft in badgeregistraties.",
+      "description": "De ploegleiders in de productie en het People Experience-team (HR) van Volvo Cars Gent hadden geen direct, overkoepelend zicht op badgeregistraties. Daardoor verliepen het realtime opvolgen van wie aanwezig is en het controleren van aanwezigheden over de ploegen heen traag.\n\nTijdens mijn afstudeerstage in het People Experience IT-team bouw ik voor hen een beveiligde interne webapplicatie. Als full-stack developer werk ik aan een ASP.NET Core Razor Pages-applicatie die realtime Apache Kafka-events verwerkt, medewerkersgegevens aanvult met data uit interne HR-systemen en de Microsoft Graph API, gebruikers authenticeert met Microsoft Entra ID en op Kubernetes draait, met CI/CD via GitHub Actions, ArgoCD en monitoring in Grafana. Omdat het een intern project is, zijn er geen publieke code of screenshots.",
+      "whatILearned": [
+        "Event-driven enterprise-integraties ontwerpen met Apache Kafka en C# (.NET).",
+        "Bedrijfsidentiteit en rolgebaseerde toegang implementeren met Microsoft Entra ID en de Microsoft Graph API.",
+        "Productieworkloads deployen en monitoren op Kubernetes met ArgoCD, GitHub Actions en Grafana."
+      ]
+    },
+    "habitpaws": {
+      "summary": "Cross-platform mobiele app die gewoontes bijhouden combineert met de zorg voor een virtuele hond, zodat je dagelijkse routines een leuk momentje worden.",
+      "description": "Klassieke habit trackers voelen al snel eentonig en klinisch aan, waardoor gebruikers na een paar dagen de moed verliezen. Wie een vaste dagelijkse routine wil opbouwen, heeft baat bij een feedbacklus die emotioneel beloont: wie in het echte leven een gewoonte afvinkt, zorgt meteen ook voor een virtuele metgezel.\n\nIk ontwikkelde een cross-platform mobiele app voor iOS en Android met React Native en Expo (Expo Router). Ik zette de clientstate op met Zustand, de synchronisatie met de server met TanStack Query, strikte schemavalidatie met Zod en React Hook Form, geanimeerde interacties met de hond via Lottie (lottie-react-native), en opslag in de cloud en authenticatie via Firebase Auth en Cloud Firestore.",
+      "whatILearned": [
+        "Performante cross-platform mobiele interfaces en navigatieflows bouwen met React Native, Expo en TypeScript.",
+        "Complexe client- en serverstate overzichtelijk beheren met Zustand, TanStack Query en Cloud Firestore.",
+        "Typeveilige formuliervalidatie implementeren met Zod en React Hook Form, samen met interactieve Lottie-animaties."
+      ]
+    },
+    "local-ai-job-workflow": {
+      "title": "Lokale AI-pipeline voor sollicitaties en motivatiebrieven",
+      "summary": "Privacyvriendelijke, lokale AI-pipeline met meerdere agents die bedrijven doorlicht en op basis van vacatures tweetalige motivatiebrieven op maat schrijft.",
+      "description": "Voor elke sollicitatie als software engineer een motivatiebrief op maat schrijven, betekent telkens opnieuw het bedrijf uitpluizen, de juiste trefwoorden afstemmen en zowel een Nederlandse als een Engelse versie opstellen. En persoonlijke cv-gegevens naar externe AI-tools in de cloud sturen, is niet bepaald goed voor je privacy.\n\nIk bouwde een lokale workflow met drie agents in n8n, gekoppeld aan Ollama (deepseek-r1:14b en llama3) en Open WebUI. De pipeline scrapet en analyseert vacatures en bedrijfswebsites, haalt de belangrijkste technische vereisten eruit, schrijft Nederlandse en Engelse motivatiebrieven op maat en toetst ze in meerdere rondes aan mijn developerprofiel, en exporteert opgemaakte documenten die meteen klaar zijn om te versturen. Alles draait 100% lokaal op Apple Silicon.",
+      "whatILearned": [
+        "LLM-workflows met meerdere agents en prompt chaining orkestreren in n8n.",
+        "Lokale open-weight modellen draaien en afstellen via Ollama en Open WebUI voor gestructureerde tekstgeneratie.",
+        "Documentparsing, evaluatielussen en het genereren van bestanden automatiseren, zonder afhankelijk te zijn van externe API's."
+      ]
+    },
+    "nordictrails": {
+      "summary": "Full-stack platform om wandelroutes en wildkampeerplekken te ontdekken, gebouwd op een gedistribueerde microservicesarchitectuur in C# .NET en React.",
+      "description": "Outdoorreizigers en wandelaars met een camper die routes plannen in de Noordse landen vinden moeilijk betrouwbare, door de community gecontroleerde info over wandelroutes en off-grid kampeerplekken, laat staan in één platform samen met tools om routes te plannen en te boeken.\n\nIk bouwde en deployde een full-stack webplatform met een frontend in React + TypeScript (met TanStack Query) en een backend van microservices in C# .NET. Ik implementeerde polyglot persistence met Azure SQL (EF Core) en Azure Cosmos DB, opslag van media in Azure Blob Storage, beveiliging met OAuth2/OIDC via Duende IdentityServer, betalingen via Stripe-webhooks en geautomatiseerde CI/CD-pipelines met GitHub Actions.",
+      "whatILearned": [
+        "Een backend van meerdere services in C# .NET ontwerpen en beveiligen met Duende IdentityServer.",
+        "Relationele (Azure SQL / EF Core) en NoSQL-datastores (Azure Cosmos DB) combineren met Azure Blob Storage.",
+        "De asynchrone levenscyclus van betalingen afhandelen met Stripe-webhooks en clouddeployments automatiseren met GitHub Actions."
+      ]
+    },
+    "live-your-life": {
+      "summary": "Realtime multiplayerspel over financiële geletterdheid dat jongvolwassenen leert budgetteren, beleggen en keuzes maken bij grote gebeurtenissen in hun leven.",
+      "description": "Financiële vorming voor studenten is vaak droog en theoretisch. Ze toont niet hoe alledaagse uitgaven, leningen en onverwachte gebeurtenissen meteen gevolgen hebben, en zeker niet op een boeiende manier in de klas.\n\nIn een teamproject ontwikkelden en deployden we een educatief multiplayerspel in de browser. Ik werkte zowel aan de backend in C# .NET als aan de frontend in React + TypeScript: ik implementeerde de realtime synchronisatie van de spelkamers via SignalR, relationele opslag in PostgreSQL, meertaligheid (i18n) en een gecontaineriseerde deployment met Docker op een Linux-VM.",
+      "whatILearned": [
+        "Multiplayersessies met lage latency realtime synchroniseren met ASP.NET Core SignalR.",
+        "Samenwerken in een agile studententeam met Git-branchingworkflows en gedeelde API-contracten.",
+        "Full-stack .NET- en PostgreSQL-applicaties containeriseren met Docker voor deployment op een Linux-server."
+      ]
+    },
+    "compagnie-cordava": {
+      "title": "Website voor Compagnie Cordava",
+      "summary": "Website voor het Gentse hedendaagse dansgezelschap Compagnie Cordava, met de voorstellingen in de kijker en een interactieve kalender voor repetities en evenementen.",
+      "description": "Compagnie Cordava had een eigen plek online nodig om zijn hedendaagse dansproducties in de kijker te zetten, beeldmateriaal voor de pers te delen en dansers en publiek op de hoogte te houden van komende voorstellingen en repetities.\n\nIk ontwierp, bouwde en deployde een responsieve webapplicatie in React en JavaScript, met FullCalendar om de planning dynamisch weer te geven, en zette ze online via Vercel met continue Git-integratie.",
+      "whatILearned": [
+        "Een uitgesproken artistieke huisstijl met sterke contrasten vertalen naar een strakke, responsieve webinterface.",
+        "Planningscomponenten van derden (FullCalendar) integreren en aanpassen in React.",
+        "De volledige frontenddeployment en de configuratie van een eigen domein op Vercel in goede banen leiden."
+      ]
+    },
+    "wishlist-maui": {
+      "title": "WishList MAUI-app",
+      "summary": "Cross-platform app voor desktop en mobiel om verlanglijstjes te beheren, gebouwd met .NET MAUI en een nette MVVM-architectuur.",
+      "description": "Zonder gestructureerde app voor desktop of mobiel eindigt het organiseren van cadeau-ideeën en gedeelde verlanglijstjes binnen de familie vaak in losse notities en cadeaus die twee keer gekocht worden.\n\nIk bouwde een cross-platform .NET MAUI-applicatie (ChristmasList_SO_MAUI) volgens het Model-View-ViewModel-patroon (MVVM) met CommunityToolkit.Mvvm, databinding, observable collections en lokale opslag.",
+      "whatILearned": [
+        "Onderhoudbare cross-platform C#-applicaties structureren met een strikte MVVM-scheiding van verantwoordelijkheden.",
+        "De source generators van CommunityToolkit.Mvvm ([ObservableProperty], [RelayCommand]) inzetten om boilerplatecode te schrappen.",
+        "Responsieve XAML-layouts ontwerpen voor zowel desktop- als mobiele schermen."
+      ]
+    }
+  }
+}

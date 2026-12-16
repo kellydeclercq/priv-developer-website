@@ -10,6 +10,7 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore/lite'
+import type { Locale } from '../i18n/locale.ts'
 import type { About, Project } from '../types'
 import { getDb } from './config.ts'
 import { COLLECTIONS } from './firestore.ts'
@@ -51,14 +52,17 @@ export async function saveProject(id: string | undefined, data: ProjectInput): P
   return ref.id
 }
 
-/** The About page document (profile/about), or undefined if it was never saved. */
-export async function fetchAbout(): Promise<About | undefined> {
-  const snap = await getDoc(doc(getDb(), COLLECTIONS.profile, 'about'))
+/** The About page lives in profile/about (English) and profile/about-nl (Dutch). */
+const aboutDocId: Record<Locale, string> = { en: 'about', nl: 'about-nl' }
+
+/** The About page in one language, or undefined if it was never saved. */
+export async function fetchAbout(locale: Locale): Promise<About | undefined> {
+  const snap = await getDoc(doc(getDb(), COLLECTIONS.profile, aboutDocId[locale]))
   return snap.exists() ? (snap.data() as About) : undefined
 }
 
-export function saveAbout(about: About) {
-  return setDoc(doc(getDb(), COLLECTIONS.profile, 'about'), about)
+export function saveAbout(about: About, locale: Locale) {
+  return setDoc(doc(getDb(), COLLECTIONS.profile, aboutDocId[locale]), about)
 }
 
 export function setProjectPublished(id: string, published: boolean) {

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useT } from '../i18n/hooks.ts'
 import type { ProjectImage } from '../types'
 
 type Props = {
@@ -18,6 +19,7 @@ const SWIPE_DISTANCE = 50
 export default function ImageLightbox({ images, index, onIndexChange }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const t = useT()
 
   useEffect(() => {
     const el = dialog.current
@@ -40,7 +42,7 @@ export default function ImageLightbox({ images, index, onIndexChange }: Props) {
   return (
     <dialog
       ref={dialog}
-      aria-label="Screenshot viewer"
+      aria-label={t.lightbox.label}
       onClose={() => onIndexChange(null)}
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') go(1)
@@ -88,7 +90,7 @@ export default function ImageLightbox({ images, index, onIndexChange }: Props) {
         autoFocus
         onClick={() => dialog.current?.close()}
         className={`${iconButton} absolute top-4 right-4`}
-        aria-label="Close"
+        aria-label={t.lightbox.close}
       >
         <svg
           aria-hidden="true"
@@ -108,7 +110,7 @@ export default function ImageLightbox({ images, index, onIndexChange }: Props) {
             type="button"
             onClick={() => go(-1)}
             className={`${iconButton} absolute top-1/2 left-3 -translate-y-1/2 sm:left-6`}
-            aria-label="Previous screenshot"
+            aria-label={t.lightbox.previous}
           >
             <svg
               aria-hidden="true"
@@ -126,7 +128,7 @@ export default function ImageLightbox({ images, index, onIndexChange }: Props) {
             type="button"
             onClick={() => go(1)}
             className={`${iconButton} absolute top-1/2 right-3 -translate-y-1/2 sm:right-6`}
-            aria-label="Next screenshot"
+            aria-label={t.lightbox.next}
           >
             <svg
               aria-hidden="true"

@@ -1,5 +1,7 @@
 /**
- * GET /api/content → { profile, about, skills, projects } (published projects only).
+ * GET /api/content → { profile, about, aboutNl, skills, projects } (published projects only).
+ * Dutch texts travel along (`aboutNl`, and `nl` fields on the profile and projects); the
+ * browser picks the language.
  *
  * Runs on Vercel (and inside `yarn dev`, see vite.config.ts). Visitors' browsers only talk to
  * the site's own domain; this function talks to Firestore. That keeps the site working on
@@ -54,9 +56,10 @@ function withId<T>(snap: DocumentSnapshot): T {
 
 export async function loadContent(): Promise<Content> {
   const db = getDb()
-  const [profileSnap, aboutSnap, skillsSnap, projectsSnap] = await Promise.all([
+  const [profileSnap, aboutSnap, aboutNlSnap, skillsSnap, projectsSnap] = await Promise.all([
     getDoc(doc(db, 'profile', 'main')),
     getDoc(doc(db, 'profile', 'about')),
+    getDoc(doc(db, 'profile', 'about-nl')),
     getDocs(collection(db, 'skills')),
     // The security rules only allow public queries that filter on published == true.
     getDocs(query(collection(db, 'projects'), where('published', '==', true))),
@@ -66,6 +69,8 @@ export async function loadContent(): Promise<Content> {
     profile: profileSnap.data() as Profile,
     // Optional: the About page shows a placeholder until this document exists.
     about: aboutSnap.exists() ? (aboutSnap.data() as About) : undefined,
+    // Optional: /nl shows the English About page until the Dutch one exists.
+    aboutNl: aboutNlSnap.exists() ? (aboutNlSnap.data() as About) : undefined,
     skills: skillsSnap.docs.map((d) => withId<Skill>(d)),
     projects: projectsSnap.docs.map((d) => withId<Project>(d)).sort((a, b) => a.order - b.order),
   }

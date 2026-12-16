@@ -25,6 +25,18 @@ export type Project = {
   startDate: string
   endDate?: string
   published: boolean
+  /** Dutch texts for /nl; anything left out falls back to English. */
+  nl?: ProjectTranslation
+}
+
+/** The Dutch version of a project's texts. Every field is optional. */
+export type ProjectTranslation = {
+  title?: string
+  summary?: string
+  description?: string
+  whatILearned?: string[]
+  /** Alt text per screenshot, in the same order as `images`. */
+  imageAlts?: string[]
 }
 
 export type SkillCategory = 'language' | 'framework' | 'tool' | 'soft'
@@ -52,7 +64,14 @@ export type Profile = {
   openToWork: boolean
   /** One line on the kind of role you want; shown on the Contact page and in the contact block. */
   lookingFor?: string
+  /** Dutch texts for /nl; anything left out falls back to English. */
+  nl?: ProfileTranslation
 }
+
+/** The Dutch version of the profile's texts. Every field is optional. */
+export type ProfileTranslation = Partial<
+  Pick<Profile, 'title' | 'tagline' | 'bio' | 'location' | 'lookingFor'>
+>
 
 export type Experience = {
   id: string
@@ -104,4 +123,11 @@ export type About = {
 }
 
 /** Everything the public pages show, as served by /api/content. */
-export type Content = { profile: Profile; about?: About; skills: Skill[]; projects: Project[] }
+export type Content = {
+  profile: Profile
+  about?: About
+  /** The Dutch About page (profile/about-nl); /nl shows the English one while it's missing. */
+  aboutNl?: About
+  skills: Skill[]
+  projects: Project[]
+}

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { clearDataCache } from '../data/api.ts'
 import { fetchAbout, saveAbout } from '../firebase/admin.ts'
+import { localizePath, type Locale } from '../i18n/locale.ts'
 import {
   aboutIcons,
   type About,
@@ -48,16 +49,20 @@ function toForm(about: About | undefined): Form {
 }
 
 // Firestore rejects undefined values, so empty optional fields are left out entirely.
-function toLink(form: CardForm): { link: AboutLink } | object {
+// The link text used when the field is left empty, in the language being edited.
+const defaultLinkLabel: Record<Locale, string> = { en: 'Read more', nl: 'Lees meer' }
+
+function toLink(form: CardForm, lang: Locale): { link: AboutLink } | object {
   const to = form.linkTo.trim()
-  return to ? { link: { label: form.linkLabel.trim() || 'Read more', to } } : {}
+  return to ? { link: { label: form.linkLabel.trim() || defaultLinkLabel[lang], to } } : {}
 }
 
-function toCard(form: CardForm): AboutCard {
-  return { title: form.title.trim(), text: form.text.trim(), ...toLink(form) }
-}
-
-function toAbout(form: Form): About {
+function toAbout(form: Form, lang: Locale): About {
+  const toCard = (card: CardForm): AboutCard => ({
+    title: card.title.trim(),
+    text: card.text.trim(),
+    ...toLink(card, lang),
+  })
   return {
     intro: form.intro.trim(),
     facts: form.facts
@@ -205,24 +210,76 @@ function CardFields({
   )
 }
 
+const languages: { locale: Locale; name: string }[] = [
+  { locale: 'en', name: 'English' },
+  { locale: 'nl', name: 'Dutch' },
+]
+
 export default function AboutEditor() {
+  // Which version is being edited: /admin/about (English) or /admin/about?lang=nl (Dutch).
+  const [searchParams, setSearchParams] = useSearchParams()
+  const lang: Locale = searchParams.get('lang') === 'nl' ? 'nl' : 'en'
+
   const [form, setForm] = useState<Form>()
+  // True when the Dutch version doesn't exist yet and the form starts from the English text.
+  const [copiedFromEnglish, setCopiedFromEnglish] = useState(false)
+  const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState<string>()
 
   useEffect(() => {
-    fetchAbout()
-      .then((about) => setForm(toForm(about)))
-      .catch((err) => setError(`Could not load: ${String(err)}`))
-  }, [])
+    async function load() {
+      setForm(undefined)
+      setError(undefined)
+      setSaved(false)
+      setDirty(false)
+      try {
+        const about = await fetchAbout(lang)
+        const fallback = !about && lang === 'nl' ? await fetchAbout('en') : undefined
+        setCopiedFromEnglish(fallback !== undefined)
+        setForm(toForm(about ?? fallback))
+      } catch (err) {
+        setError(`Could not load: ${String(err)}`)
+      }
+    }
+    void load()
+  }, [lang])
+
+  function switchLanguage(locale: Locale) {
+    if (locale === lang) return
+    if (dirty && !window.confirm('You have unsaved changes. Switch language and lose them?')) return
+    setSearchParams(locale === 'nl' ? { lang: 'nl' } : {})
+  }
+
+  const languageTabs = (
+    <div role="group" aria-label="Language" className="flex flex-wrap gap-2">
+      {languages.map(({ locale, name }) => (
+        <button
+          key={locale}
+          type="button"
+          aria-pressed={locale === lang}
+          onClick={() => switchLanguage(locale)}
+          className={buttonClass(locale === lang ? 'primary' : 'secondary')}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  )
 
   if (!form) {
-    return error ? <ErrorMessage>{error}</ErrorMessage> : <p className="text-slate-400">Loading…</p>
+    return (
+      <div className="flex flex-col gap-6">
+        {languageTabs}
+        {error ? <ErrorMessage>{error}</ErrorMessage> : <p className="text-slate-400">Loading…</p>}
+      </div>
+    )
   }
 
   function update(changes: Partial<Form>) {
     setSaved(false)
+    setDirty(true)
     setForm((current) => (current ? { ...current, ...changes } : current))
   }
 
@@ -233,9 +290,11 @@ export default function AboutEditor() {
     setError(undefined)
     setSaving(true)
     try {
-      await saveAbout(toAbout(form!))
+      await saveAbout(toAbout(form!, lang), lang)
       clearDataCache()
       setSaved(true)
+      setDirty(false)
+      setCopiedFromEnglish(false)
     } catch (err) {
       const code = (err as { code?: string }).code
       setError(
@@ -257,14 +316,27 @@ export default function AboutEditor() {
           </Link>
           <h1 className="mt-2 text-3xl font-bold">About page</h1>
         </div>
-        <Link to="/about" className={buttonClass()}>
+        <Link to={localizePath('/about', lang)} className={buttonClass()}>
           View on site
         </Link>
       </div>
+      {languageTabs}
       <p className="text-sm text-slate-400">
         Your name, role, location, photo, CV and links come from the profile (Firestore →{' '}
-        <code className="text-cyan-200">profile/main</code>).
+        <code className="text-cyan-200">profile/main</code>; its Dutch texts are in the{' '}
+        <code className="text-cyan-200">nl</code> field).
+        {lang === 'nl' &&
+          ' This is the Dutch version, shown at /nl/about. Links to /projects/… automatically go to the Dutch page.'}
       </p>
+      {copiedFromEnglish && (
+        <p
+          role="status"
+          className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-950/40 px-4 py-3 text-sm text-fuchsia-100"
+        >
+          There is no Dutch version yet, so the form starts with the English text. Translate it and
+          save; until then /nl/about shows the English page.
+        </p>
+      )}
 
       <Panel title="Introduction">
         <Field label="Introduction *" hint="Separate paragraphs with an empty line.">

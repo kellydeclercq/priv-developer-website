@@ -1,5 +1,6 @@
-import { Link } from 'react-router'
-import { formatPeriod, skillsFor, statusLabel } from '../data/format.ts'
+import { formatPeriod, skillsFor } from '../data/format.ts'
+import { useLocale, useT } from '../i18n/hooks.ts'
+import { Link } from '../i18n/links.tsx'
 import type { Project, Skill } from '../types'
 import ExternalLink from './ExternalLink.tsx'
 import ProjectCover from './ProjectCover.tsx'
@@ -10,6 +11,8 @@ type Props = { project: Project; skills: Skill[] }
 /** Large project row: screenshot, summary, what I learned, skills and links. */
 export default function ProjectStoryCard({ project, skills }: Props) {
   const repo = project.repoUrls[0]
+  const locale = useLocale()
+  const t = useT()
   return (
     <article className="border-line bg-space-900/80 flex flex-wrap gap-6 rounded-2xl border p-5 sm:gap-8 sm:p-7">
       {/* Same destination as the title link, so it's skipped by keyboard and screen readers. */}
@@ -24,7 +27,7 @@ export default function ProjectStoryCard({ project, skills }: Props) {
 
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">
         <p className="text-sm text-slate-400">
-          {formatPeriod(project)} · {statusLabel[project.status]}
+          {formatPeriod(project, locale)} · {t.status[project.status]}
         </p>
         <h3 className="text-2xl font-bold">
           <Link to={`/projects/${project.slug}`} className="hover:text-cyan-200">
@@ -35,7 +38,7 @@ export default function ProjectStoryCard({ project, skills }: Props) {
 
         <div>
           <h4 className="mb-2 text-xs font-semibold tracking-[0.12em] text-fuchsia-400 uppercase">
-            What I learned
+            {t.common.whatILearned}
           </h4>
           <ul className="list-disc space-y-1 pl-5 text-[15px]">
             {project.whatILearned.map((item) => (
@@ -55,15 +58,15 @@ export default function ProjectStoryCard({ project, skills }: Props) {
             to={`/projects/${project.slug}`}
             className="text-cyan-300 hover:text-cyan-200 pointer-coarse:-my-2 pointer-coarse:inline-block pointer-coarse:py-2"
           >
-            Read more <span aria-hidden="true">→</span>
+            {t.projects.readMore} <span aria-hidden="true">→</span>
           </Link>
-          {repo && <ExternalLink href={repo.url}>Code</ExternalLink>}
+          {repo && <ExternalLink href={repo.url}>{t.projects.code}</ExternalLink>}
           {project.liveUrl && (
             <ExternalLink
               href={project.liveUrl}
               className="text-fuchsia-300 hover:text-fuchsia-200"
             >
-              Live demo
+              {t.projects.liveDemo}
             </ExternalLink>
           )}
         </div>
