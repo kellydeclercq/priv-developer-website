@@ -413,7 +413,32 @@
         "git"
       ],
       "repoUrls": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/projects/live-your-life/cover.webp",
+          "alt": "Three life-event cards: a promotion, a new job and a car accident, each with its financial impact"
+        },
+        {
+          "src": "/projects/live-your-life/live-session.webp",
+          "alt": "A player choosing a card next to the teacher's dashboard with the room code and live player status"
+        },
+        {
+          "src": "/projects/live-your-life/character.webp",
+          "alt": "Character sheet with background, possible jobs and salaries per career phase"
+        },
+        {
+          "src": "/projects/live-your-life/wheel.webp",
+          "alt": "Wheel of fortune that decides the player's partner and their income"
+        },
+        {
+          "src": "/projects/live-your-life/budget.webp",
+          "alt": "Transport options next to the budget sheet with monthly income and expenses"
+        },
+        {
+          "src": "/projects/live-your-life/investments.webp",
+          "alt": "Table with 20-year returns on savings and investments next to the career calculation"
+        }
+      ],
       "status": "finished",
       "startDate": "2026-02",
       "endDate": "2026-06",

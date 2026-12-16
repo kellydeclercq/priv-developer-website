@@ -150,6 +150,14 @@
         "Multiplayersessies met lage latency realtime synchroniseren met ASP.NET Core SignalR.",
         "Samenwerken in een agile studententeam met Git-branchingworkflows en gedeelde API-contracten.",
         "Full-stack .NET- en PostgreSQL-applicaties containeriseren met Docker voor deployment op een Linux-server."
+      ],
+      "imageAlts": [
+        "Drie levensgebeurtenissen op kaarten: een promotie, een nieuwe job en een auto-ongeval, elk met hun financiële impact",
+        "Een speler kiest een kaart, met daarnaast het dashboard van de leerkracht met de kamercode en de livestatus van de spelers",
+        "Personagefiche met achtergrond, mogelijke jobs en lonen per loopbaanfase",
+        "Rad van fortuin dat bepaalt of je een partner krijgt, en met welk inkomen",
+        "Vervoersopties naast het budgetblad met de maandelijkse inkomsten en uitgaven",
+        "Tabel met het rendement van sparen en beleggen over 20 jaar, naast de berekening van de loopbaanfase"
       ]
     },
     "compagnie-cordava": {
